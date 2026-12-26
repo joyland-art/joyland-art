@@ -445,17 +445,6 @@ input { font-family: inherit; }
   white-space: nowrap;
 }
 .price .cur { font-size: 13px; font-weight: 700; color: var(--muted); }
-.change {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--navy-soft);
-  white-space: nowrap;
-}
-.change svg { width: 15px; height: 15px; }
-
 .painting-stats {
   display: flex;
   align-items: center;
@@ -1935,15 +1924,6 @@ body.sheet-open { overflow: hidden; }
   font-weight: 800;
   color: var(--navy);
 }
-.bcard-growth {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--gold-ink);
-}
-.bcard-growth svg { width: 12px; height: 12px; }
 .bcard-actions {
   margin-top: 8px;
   display: grid;

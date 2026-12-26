@@ -31,8 +31,8 @@ from disk also works; only the service worker stays off.
 | File | Owns | Rough size |
 | --- | --- | --- |
 | `index.html` | All markup for all nine views, in one document. No logic beyond `data-i18n` keys. | 528 lines |
-| `style.css` | All styling: design tokens, layout, RTL/LTR, responsive breakpoints. Mobile first. | 2302 lines |
-| `script.js` | Translation dictionary (`DICT`), hash router, view renderers, event wiring. Contains no storage access. | 1472 lines |
+| `style.css` | All styling: design tokens, layout, RTL/LTR, responsive breakpoints. Mobile first. | 2281 lines |
+| `script.js` | Translation dictionary (`DICT`), hash router, view renderers, event wiring. Contains no storage access. | 1462 lines |
 | `api.js` | **The mock API layer.** The only file that reads or writes data. Swap this file's internals for HTTP calls. | 589 lines |
 | `manifest.json` | PWA manifest: name, direction, language, display mode, theme colours, icons. | 27 lines |
 | `sw.js` | Service worker: precaches the shell, serves cache-first, falls back to `index.html`. | 63 lines |
@@ -98,7 +98,7 @@ Field names below are the exact keys in the code. `{ar, en}` means a localised p
   size: { ar: "120 × 90 سم", en: "120 × 90 cm" },
   desc: { ar: "…", en: "…" },
   art: "radial-gradient(...)",        // any CSS background value; see note below
-  bourse: { likes: 1248, change: "+12.5%" }   // null when the work is not on the bourse
+  bourse: { likes: 1248 }             // null when the work is not on the bourse
 }
 ```
 
@@ -397,7 +397,7 @@ then the gallery. Order and weights matter here; the client reviews it visually.
 | Hero band | `.hero` → `.hero-band` | Full-bleed painted band cropped from the client's own hero artwork (`img/hero-band.jpg`, 1300x212): gallery wall, gold sculpture and painted face, with his headline and subline baked into the picture. On desktop the live `h1`/paragraph are `.sr-only`, so screen readers still get the text and the page keeps one `h1`. The baked logo and the baked button were cropped out of that file (right edge and bottom), because the header carries the real logo and the live CTA sits under the band. From 640px down the band switches to a face crop of the same artwork (`img/hero-face.jpg`, 250x192, `cover`) at 268px tall with the live headline and subline in white over a dark gradient, because the baked type is unreadable at phone width. |
 | Hero CTA | `.hero-cta` → `.btn-primary` | One orange button, «اكتشف المعرض», below the band. The artwork's own buttons are cropped out of the band so two button rows never appear. |
 | Category bar | `.cat-seam` → `.cat-bar` → `.cat-list` | White pill bar on the seam under the CTA. One row and horizontally scrollable on wide screens; it wraps below 1024px so no pill is cut mid-word. |
-| Bourse teaser | `#home-bourse` → `#homeBourse`, `.pf-card`, `#homePerf` | Three numbered painting cards (growth, price, buy / gift / heart), the dark-navy «محفظتى» card, and the index chart card. All figures are illustrative and the section carries the `demo-note` line. |
+| Bourse teaser | `#home-bourse` → `#homeBourse`, `.pf-card`, `#homePerf` | Three numbered painting cards (price, buy / gift / heart), the dark-navy «محفظتى» card, and the index chart card. All figures are illustrative and the section carries the `demo-note` line. |
 | Money teaser | `#money-teaser` → `.mt-inner` | Short block under the three feature cards: kicker, one line carrying the 55 / 35 / 10 split, and one button to `#money`. The full model lives on its own page, not here. |
 | Selected works | `#home-selected` → `#homeSelected` | Six painting cards with the «السعر عند الاستثمار» label and a details button. |
 | Three blocks | `#home-blocks` → `.ht-card` | Three feature blocks - navy, orange and deep navy - each with one image and one short paragraph. |

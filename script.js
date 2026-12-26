@@ -533,8 +533,6 @@ const ICONS = {
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.6"/><rect x="13" y="3" width="8" height="8" rx="4"/><rect x="3" y="13" width="8" height="8" rx="4"/><rect x="13" y="13" width="8" height="8" rx="1.6"/></svg>',
   handmade:
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/></svg>',
-  arrowUp:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6"/><path d="M9 6h9v9"/></svg>',
   heart:
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.3-7-9.2A3.8 3.8 0 0112 8a3.8 3.8 0 017 2.8C19 15.7 12 20 12 20z"/></svg>',
   cart:
@@ -767,17 +765,10 @@ async function renderGallery() {
 /* ---------------- 9) Painting detail ---------------- */
 
 /* ---------------- home: bourse teaser + selected works ---------------- */
-function growthHTML(value) {
-  return '<span class="bcard-growth">' +
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l6-6 4 4 5-6"/></svg>' +
-    "<bdi dir=\"ltr\">" + value + "</bdi></span>";
-}
-
 function bcardHTML(item, n) {
   const isAr = state.lang === "ar";
   const title = isAr ? item.title.ar : item.title.en;
   const artist = isAr ? item.artist.name.ar : item.artist.name.en;
-  const growth = item.bourse && item.bourse.change ? item.bourse.change : "+0.0%";
 
   return (
     '<article class="bcard">' +
@@ -785,7 +776,7 @@ function bcardHTML(item, n) {
       '<div class="bcard-media">' + (item.image ? '<img src="' + item.image + '" alt="" loading="lazy">' : "") + "</div>" +
       '<h3 class="bcard-title">' + escapeHtml(title) + "</h3>" +
       '<p class="bcard-artist">' + escapeHtml(artist) + "</p>" +
-      '<p class="bcard-price">' + priceHTML(item.price) + growthHTML(growth) + "</p>" +
+      '<p class="bcard-price">' + priceHTML(item.price) + "</p>" +
       '<div class="bcard-actions">' +
         '<a class="b-act b-buy" href="#checkout/' + item.id + '">' + t("buy_word") + "</a>" +
         '<button class="b-act b-gift" type="button" data-gift="' + item.id + '">' + t("gift_support") + "</button>" +
@@ -1019,7 +1010,6 @@ function paintingCard(item) {
       "</div>" +
       '<div class="painting-market">' +
         '<span class="price">' + priceHTML(item.price) + "</span>" +
-        '<span class="change">' + ICONS.arrowUp + '<bdi dir="ltr">' + item.bourse.change + "</bdi></span>" +
       "</div>" +
       '<div class="painting-stats">' +
         '<span class="likes">' + ICONS.heart + '<bdi class="num" dir="ltr">' + fmt(item.likes) + "</bdi> " + t("likes_word") + "</span>" +

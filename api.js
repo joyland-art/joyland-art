@@ -129,7 +129,7 @@
         en: "Warm golden fields that shift with the light, built in layers of colour."
       },
       art: "radial-gradient(circle at 32% 28%, #F6DC96 0%, #E3AE43 34%, #B8761F 64%, #6B3A0E 100%)",
-      bourse: { likes: 1248, change: "+12.5%" }
+      bourse: { likes: 1248 }
     },
     {
       id: "breeze",
@@ -145,7 +145,7 @@
         en: "Still water and open sky, in cool tones that balance the warmth of the scene."
       },
       art: "linear-gradient(165deg, #D6E6EF 0%, #8FB9CE 42%, #3F6E8A 74%, #1B3A52 100%)",
-      bourse: { likes: 986, change: "+8.3%" }
+      bourse: { likes: 986 }
     },
     {
       id: "desert",
@@ -161,7 +161,7 @@
         en: "Soft sand and a wide horizon; a work built on stillness more than detail."
       },
       art: "linear-gradient(150deg, #F8E9C9 0%, #E3BC82 38%, #B5834A 72%, #7A4E28 100%)",
-      bourse: { likes: 754, change: "+5.2%" }
+      bourse: { likes: 754 }
     },
     {
       id: "palms",
@@ -306,7 +306,7 @@
       image: painting.image || null,
       leaders: leadersFor(painting),
       credit: painting.credit ? clone(painting.credit) : null,
-      bourse: painting.bourse ? { likes: painting.bourse.likes, change: painting.bourse.change } : null
+      bourse: painting.bourse ? { likes: painting.bourse.likes } : null
     };
   }
 
