@@ -2003,14 +2003,6 @@ body.sheet-open { overflow: hidden; }
 .perf-title { font-size: 14px; font-weight: 800; color: var(--navy); text-align: center; }
 .perf-chart { margin-top: 8px; height: 92px; }
 .perf-chart svg { width: 100%; height: 100%; display: block; }
-.perf-figure {
-  margin-top: 6px;
-  text-align: center;
-  font-size: 13px;
-  color: var(--gold-ink);
-  font-weight: 800;
-}
-.perf-figure span { color: #6B5F4E; font-weight: 600; font-size: 12px; }
 
 .demo-note {
   margin-top: 14px;

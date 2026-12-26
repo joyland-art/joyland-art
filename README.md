@@ -30,9 +30,9 @@ from disk also works; only the service worker stays off.
 
 | File | Owns | Rough size |
 | --- | --- | --- |
-| `index.html` | All markup for all nine views, in one document. No logic beyond `data-i18n` keys. | 528 lines |
-| `style.css` | All styling: design tokens, layout, RTL/LTR, responsive breakpoints. Mobile first. | 2281 lines |
-| `script.js` | Translation dictionary (`DICT`), hash router, view renderers, event wiring. Contains no storage access. | 1462 lines |
+| `index.html` | All markup for all nine views, in one document. No logic beyond `data-i18n` keys. | 527 lines |
+| `style.css` | All styling: design tokens, layout, RTL/LTR, responsive breakpoints. Mobile first. | 2273 lines |
+| `script.js` | Translation dictionary (`DICT`), hash router, view renderers, event wiring. Contains no storage access. | 1460 lines |
 | `api.js` | **The mock API layer.** The only file that reads or writes data. Swap this file's internals for HTTP calls. | 589 lines |
 | `manifest.json` | PWA manifest: name, direction, language, display mode, theme colours, icons. | 27 lines |
 | `sw.js` | Service worker: precaches the shell, serves cache-first, falls back to `index.html`. | 63 lines |
