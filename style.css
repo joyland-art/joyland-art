@@ -1257,9 +1257,18 @@ body.bourse-mode .site-footer { display: none; }
 .hero-band {
   position: relative;
   width: 100%;
-  height: calc(100vw * 0.2183);
+  height: max(172px, calc(100vw * 0.2183));
   max-height: 340px;
-  background: #F6E2C2 url("img/hero-mockup.jpg") center top / 100% auto no-repeat;
+  background: #F6E2C2 url("img/hero-mockup.jpg") center 42% / cover no-repeat;
+}
+
+/* on a phone the band is short, so a smaller corner scrim: the full-size one
+   washed the whole picture out */
+@media (max-width: 640px) {
+  /* the corner scrim would sit right on top of the baked headline at this
+     size, and the crop already leaves the baked logo out */
+  .hero-band { background-position: 64% 40%; }
+  .hero-band::before { background: linear-gradient(180deg, rgba(255, 247, 232, .16) 0%, rgba(255, 247, 232, 0) 12%); }
 }
 
 /* a soft light in the top corner: the mockup's own logo sits there, and the
