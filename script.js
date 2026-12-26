@@ -829,7 +829,7 @@ function sparkline() {
         '<stop offset="100%" stop-color="#C9A227" stop-opacity="0"/>' +
       "</linearGradient></defs>" +
       '<path d="' + area + '" fill="url(#perfFill)"/>' +
-      '<polyline points="' + pts.join(" ") + '" fill="none" stroke="#16A34A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<polyline points="' + pts.join(" ") + '" fill="none" stroke="#14284B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
     "</svg>"
   );
 }
