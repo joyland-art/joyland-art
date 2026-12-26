@@ -1,5 +1,5 @@
 /* Joy Land Art — service worker (offline shell) */
-const CACHE = "joyland-art-v3";
+const CACHE = "joyland-art-v4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -28,6 +28,22 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
+
+  // Pages and scripts: network first, so a new deploy is never masked by a stale cache.
+  const isDoc = request.mode === "navigate" || request.destination === "document";
+
+  if (isDoc) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          const copy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
+          return response;
+        })
+        .catch(() => caches.match(request).then((cached) => cached || caches.match("./index.html")))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(request).then((cached) => {
