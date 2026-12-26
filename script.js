@@ -27,6 +27,12 @@ const DICT = {
     credit_prefix: "الصورة: ",
     credit_suffix: " - متحف المتروبوليتان (CC0)",
     money_link: "كيف يعمل المال؟",
+    nav_money: "كيف يعمل المال",
+    money_back: "العودة إلى الرئيسية",
+    mt_kicker: "كيف يعمل المال؟",
+    mt_title: "لوحة واحدة، ثلاثة أطراف، وقواعد مكتوبة",
+    mt_lead: "55% للفنان، 35% لـ Joy Land، و10% من نصيب الشركة لصندوق مكافآت الجمهور. النقاط مجانية، والهدايا للظهور، والعمولة أجر خدمة.",
+    mt_cta: "اعرف كيف يعمل المال",
     money_title: "كيف يعمل المال؟",
     money_lead: "نقاط وإعجابات مجانية، وصندوق مكافآت تسويقية من Joy Land لكل لوحة يُقسَّم عند البيع.",
     money_split_artist: "الفنان",
@@ -258,6 +264,12 @@ const DICT = {
     credit_prefix: "Image: ",
     credit_suffix: " - The Metropolitan Museum of Art (CC0)",
     money_link: "How the money works",
+    nav_money: "How the money works",
+    money_back: "Back to home",
+    mt_kicker: "How the money works",
+    mt_title: "One painting, three parties, written rules",
+    mt_lead: "55% to the artist, 35% to Joy Land, and 10% of the company's share funds the audience reward pool. Points are free, gifts buy visibility, and the host fee is a service fee.",
+    mt_cta: "See how the money works",
     money_title: "How the money works",
     money_lead: "Free points and likes, and a marketing reward pool from Joy Land for every painting, split when it sells.",
     money_split_artist: "Artist",
@@ -589,7 +601,8 @@ function parseRoute() {
   const seg = path.split("/").filter(Boolean);
 
   if (!seg.length || seg[0] === "home") return { name: "home" };
-  if (seg[0] === "why" || seg[0] === "shop" || seg[0] === "money") return { name: "home", scrollTo: seg[0] };
+  if (seg[0] === "why" || seg[0] === "shop") return { name: "home", scrollTo: seg[0] };
+  if (seg[0] === "money") return { name: "money" };
   if (seg[0] === "gallery") {
     return {
       name: "gallery",
@@ -620,6 +633,7 @@ const VIEWS = {
   artists: "view-artists",
   artist: "view-artist",
   bourse: "view-bourse",
+  money: "view-money",
   checkout: "view-checkout",
   join: "view-join"
 };
@@ -666,6 +680,7 @@ function route(keepScroll) {
   if (next.name === "artists") return renderArtists();
   if (next.name === "artist") return renderArtist(next.id);
   if (next.name === "bourse") return renderBourse();
+  if (next.name === "money") return;
   if (next.name === "checkout") return renderCheckout(next);
   if (next.name === "join") return renderJoinView();
 }

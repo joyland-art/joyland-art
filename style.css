@@ -1257,9 +1257,9 @@ body.bourse-mode .site-footer { display: none; }
 .hero-band {
   position: relative;
   width: 100%;
-  height: max(172px, calc(100vw * 0.2183));
-  max-height: 340px;
-  background: #F6E2C2 url("img/hero-mockup.jpg") center 42% / cover no-repeat;
+  height: max(150px, calc(100vw * 0.1631));
+  max-height: 235px;
+  background: #F6E2C2 url("img/hero-band.jpg") center top / 100% auto no-repeat;
 }
 
 /* on a phone the band is short, so a smaller corner scrim: the full-size one
@@ -1279,8 +1279,7 @@ body.bourse-mode .site-footer { display: none; }
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(480px 420px at 100% 0%, rgba(255, 247, 232, .99) 0%, rgba(255, 247, 232, .96) 46%, rgba(255, 247, 232, .62) 72%, rgba(255, 247, 232, 0) 100%),
-    linear-gradient(180deg, rgba(255, 247, 232, .45) 0%, rgba(255, 247, 232, 0) 12%);
+    linear-gradient(180deg, rgba(255, 247, 232, .30) 0%, rgba(255, 247, 232, 0) 12%);
 }
 
 /* soft blend into the page instead of a hard cut */
@@ -2247,7 +2246,7 @@ body.sheet-open { overflow: hidden; }
     flex-direction: column;
     justify-content: flex-end;
     align-items: flex-start;
-    background: #2B1F17 url("img/img_hero-gallery.jpg") center 44% / cover no-repeat;
+    background: #2B1F17 url("img/hero-face.jpg") center 38% / cover no-repeat;
   }
   .hero-band::before {
     background: linear-gradient(180deg, rgba(24,17,12,.10) 0%, rgba(24,17,12,.22) 26%, rgba(24,17,12,.66) 58%, rgba(24,17,12,.92) 100%);
@@ -2269,3 +2268,35 @@ body.sheet-open { overflow: hidden; }
     max-width: 30ch;
   }
 }
+
+
+/* ---- client logo, header and footer ---- */
+.brand-mark { width: 46px; height: auto; flex: 0 0 46px; display: block; }
+.ft-mark { width: 34px; height: auto; display: block; }
+@media (max-width: 720px) {
+  .brand-mark { width: 38px; flex-basis: 38px; }
+}
+
+/* ---- money teaser on the home page: a door to the money page, not a copy ---- */
+.money-teaser {
+  background: var(--cream-3);
+  border-top: 1px solid var(--line);
+  padding: 44px 0 48px;
+}
+.mt-inner { max-width: 760px; margin: 0 auto; padding: 0 20px; text-align: center; }
+.mt-kicker {
+  display: inline-block;
+  font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold-2); font-weight: 800; margin: 0 0 10px;
+}
+.mt-title {
+  font-family: var(--font-display);
+  font-size: clamp(21px, 3.4vw, 28px); line-height: 1.45; margin: 0 0 12px; color: var(--ink);
+}
+.mt-lead {
+  margin: 0 auto 22px; max-width: 62ch;
+  font-size: 14.5px; line-height: 1.85; color: var(--muted);
+}
+.mt-cta { display: inline-flex; align-items: center; gap: 8px; }
+.money-page { padding-top: 0; }
+#view-money .page-wrap { padding-top: 18px; padding-bottom: 4px; }
