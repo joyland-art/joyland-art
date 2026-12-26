@@ -7,7 +7,9 @@ const ASSETS = [
   "./script.js",
   "./api.js",
   "./manifest.json",
-  "./img/hero-mockup.jpg",
+  "./img/hero-band.jpg",
+  "./img/hero-face.jpg",
+  "./img/logo-mark.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];

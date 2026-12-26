@@ -30,14 +30,14 @@ from disk also works; only the service worker stays off.
 
 | File | Owns | Rough size |
 | --- | --- | --- |
-| `index.html` | All markup for all eight views, in one document. No logic beyond `data-i18n` keys. | 475 lines |
-| `style.css` | All styling: design tokens, layout, RTL/LTR, responsive breakpoints. Mobile first. | 1939 lines |
-| `script.js` | Translation dictionary (`DICT`), hash router, view renderers, event wiring. Contains no storage access. | 1252 lines |
+| `index.html` | All markup for all nine views, in one document. No logic beyond `data-i18n` keys. | 528 lines |
+| `style.css` | All styling: design tokens, layout, RTL/LTR, responsive breakpoints. Mobile first. | 2302 lines |
+| `script.js` | Translation dictionary (`DICT`), hash router, view renderers, event wiring. Contains no storage access. | 1472 lines |
 | `api.js` | **The mock API layer.** The only file that reads or writes data. Swap this file's internals for HTTP calls. | 589 lines |
 | `manifest.json` | PWA manifest: name, direction, language, display mode, theme colours, icons. | 27 lines |
-| `sw.js` | Service worker: precaches the shell, serves cache-first, falls back to `index.html`. | 44 lines |
-| `icons/icon-192.png`, `icons/icon-512.png` | App icons generated from the CSS wheel logo. | — |
-| `img/` | Ten JPEGs (CC0, The Met Open Access) used by the hero wall, the category cards, the "why" strip and the artwork records. Pre-sized so the first paint stays light. | 10 files, 1.7 MB |
+| `sw.js` | Service worker: precaches the shell, serves cache-first, falls back to `index.html`. | 63 lines |
+| `icons/icon-192.png`, `icons/icon-512.png` | App icons, generated from the brand wheel mark. | — |
+| `img/` | Ten JPEGs (CC0, The Met Open Access) used by the hero wall, the category cards, the "why" strip and the artwork records, plus five images supplied by the client (hero band, phone band, logo mark and two mockup crops). Pre-sized so the first paint stays light. | 15 images, 2.0 MB |
 | `img/manifest.json` | Per-file title, artist, date, Met object id and licence. The source of the credit lines the app shows. | 10 entries |
 | `README.md` | This document. | — |
 
@@ -51,6 +51,7 @@ Views are switched by URL hash, so deep links and the back button work:
 | `#artists` | Artists index | `renderArtists()` |
 | `#artist/<id>` | Artist page | `renderArtist()` |
 | `#bourse` | UCJOY bourse | `renderBourse()` |
+| `#money` | money model page | static markup |
 | `#checkout/<paintingId>` | Order summary | `renderCheckout()` step 1 |
 | `#checkout/<paintingId>/payment/<orderId>` | Payment placeholder | `renderCheckout()` step 2 |
 | `#checkout/<paintingId>/done/<orderId>` | Confirmation | `renderCheckout()` step 3 |
@@ -393,10 +394,11 @@ then the gallery. Order and weights matter here; the client reviews it visually.
 
 | Block | Markup | What it does |
 | --- | --- | --- |
-| Hero band | `.hero` → `.hero-band` | Full-bleed painted band taken from the client's mockup (`img/hero-mockup.jpg`, 1200x262). On desktop the headline and subline are baked into the picture and the live `h1`/paragraph are `.sr-only`, so screen readers still get the text and the page keeps one `h1`. From 640px down the band switches to the art-only crop (`img/img_hero-gallery.jpg`) at 268px tall with the live headline and subline in white over a dark gradient, because the baked type is unreadable at phone width. |
-| Hero CTA | `.hero-cta` → `.btn-primary` | One orange button, «اكتشف المعرض», below the band. The mockup's own buttons are cropped out of the band so two button rows never appear. |
+| Hero band | `.hero` → `.hero-band` | Full-bleed painted band cropped from the client's own hero artwork (`img/hero-band.jpg`, 1300x212): gallery wall, gold sculpture and painted face, with his headline and subline baked into the picture. On desktop the live `h1`/paragraph are `.sr-only`, so screen readers still get the text and the page keeps one `h1`. The baked logo and the baked button were cropped out of that file (right edge and bottom), because the header carries the real logo and the live CTA sits under the band. From 640px down the band switches to a face crop of the same artwork (`img/hero-face.jpg`, 250x192, `cover`) at 268px tall with the live headline and subline in white over a dark gradient, because the baked type is unreadable at phone width. |
+| Hero CTA | `.hero-cta` → `.btn-primary` | One orange button, «اكتشف المعرض», below the band. The artwork's own buttons are cropped out of the band so two button rows never appear. |
 | Category bar | `.cat-seam` → `.cat-bar` → `.cat-list` | White pill bar on the seam under the CTA. One row and horizontally scrollable on wide screens; it wraps below 1024px so no pill is cut mid-word. |
 | Bourse teaser | `#home-bourse` → `#homeBourse`, `.pf-card`, `#homePerf` | Three numbered painting cards (growth, price, buy / gift / heart), the dark-green «محفظتى» card, and the index chart card. All figures are illustrative and the section carries the `demo-note` line. |
+| Money teaser | `#money-teaser` → `.mt-inner` | Short block under the three feature cards: kicker, one line carrying the 55 / 35 / 10 split, and one button to `#money`. The full model lives on its own page, not here. |
 | Selected works | `#home-selected` → `#homeSelected` | Six painting cards with the «السعر عند الاستثمار» label and a details button. |
 | Three blocks | `#home-blocks` → `.ht-card` | Navy, orange and green feature blocks, each with one image and one short paragraph. |
 | Footer | `footer` → `#newsForm` | Brand and social row, three link columns, newsletter form (client-side toast only, no list behind it), rights line. |
@@ -424,7 +426,7 @@ Every image in `img/` is a public-domain file from **The Metropolitan Museum of 
 | `img_eros-bronze.jpg` | Bronze statue of Eros sleeping | Greek | 3rd-2nd century BCE | 254502 |
 | `img_tile.jpg` | Tile | - | early 14th century | 450370 |
 
-Two files in `img/` are **not** museum works: `img/hero-mockup.jpg` and `img/img_hero-gallery.jpg` are crops of the client's own mockup artwork, supplied by him as the design target. They are his to use; keep them out of the CC0 table above and out of `img/manifest.json`.
+Five files in `img/` are **not** museum works: `img/hero-band.jpg` and `img/hero-face.jpg` (the hero band on desktop and phone, cropped from the hero artwork the client supplied), `img/logo-mark.png` (the ferris-wheel mark cut from the transparent logo lockup he supplied, used in the header and footer), and `img/hero-mockup.jpg` and `img/img_hero-gallery.jpg` (his original mockup crops, kept as the design reference and used by the three feature cards). They are his to use; keep them out of the CC0 table above and out of `img/manifest.json`.
 
 The same facts live in `img/manifest.json`, and each artwork record in `api.js` carries a `credit` object (`title`, `artist`, `museum`, `license`) that the artwork page prints under the image. **These are demo works standing in for the real catalogue.** They are not the works the artists on this platform made, no artist profile in the app is attached to them, and the hero carries the line `hero_credit` ("Artworks from The Met Open Access collection - shown for this demo"). Replace the files and the `credit` objects together when the real catalogue arrives, and keep that line until it does.
 
@@ -446,4 +448,4 @@ All of this is copy, in both languages, with the wording held in `DICT`. **None 
 
 **The buyer's side.** The owner lists their painting on the bourse at an asking price they set, and a buyer buys at the agreed price. The bourse shows asking prices and completed sales separately, and Joy Land takes a commission on each sale; Joy Land is not the buyer and does not buy works back. A trade-in toward a more expensive painting is available at a valuation agreed at the time. The copy carries no promised return and no guarantee that the value will not fall, and neither should anything added later.
 
-**What a backend needs before this is real:** a points ledger with one entry per action (weighted as above), one like per verified member, a per-painting pool that closes at sale and carries its remainder forward, a wallet balance the checkout can spend, gift payments that credit points and the plaque, a host record per displayed work with its service fee, and a resale flow with its commission and trade-in valuation. Until then the section explains the model; it does not run it.
+**What a backend needs before this is real:** a points ledger with one entry per action (weighted as above), one like per verified member, a per-painting pool that closes at sale and carries its remainder forward, a wallet balance the checkout can spend, gift payments that credit points and the plaque, a host record per displayed work with its service fee, and a resale flow with its commission and trade-in valuation. Until then the page explains the model; it does not run it. It lives at `#money`, linked from the main nav, the footer and the teaser on the home page.
