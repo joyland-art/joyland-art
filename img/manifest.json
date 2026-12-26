@@ -1,0 +1,102 @@
+{
+  "bronze-man": {
+    "file": "img_bronze-man.jpg",
+    "title": "Bronze statue of a man",
+    "artist": "Greek",
+    "date": "ca. mid-2nd-1st century BCE",
+    "medium": "Bronze",
+    "met_id": 257580,
+    "license": "CC0 - The Metropolitan Museum of Art Open Access",
+    "url": "https://www.metmuseum.org/art/collection/search/257580"
+  },
+  "eros-bronze": {
+    "file": "img_eros-bronze.jpg",
+    "title": "Bronze statue of Eros sleeping",
+    "artist": "Greek",
+    "date": "3rd–2nd century BCE",
+    "medium": "Bronze",
+    "met_id": 254502,
+    "license": "CC0 - The Metropolitan Museum of Art Open Access",
+    "url": "https://www.metmuseum.org/art/collection/search/254502"
+  },
+  "fantin-flowers": {
+    "file": "img_fantin-flowers.jpg",
+    "title": "Still Life with Flowers and Fruit",
+    "artist": "Henri Fantin-Latour",
+    "date": "1866",
+    "medium": "Oil on canvas",
+    "met_id": 436293,
+    "license": "CC0 - The Metropolitan Museum of Art Open Access",
+    "url": "https://www.metmuseum.org/art/collection/search/436293"
+  },
+  "massys-portrait": {
+    "file": "img_massys-portrait.jpg",
+    "title": "Portrait of a Woman",
+    "artist": "Quinten Massys",
+    "date": "ca. 1520",
+    "medium": "Oil on wood",
+    "met_id": 436986,
+    "license": "CC0 - The Metropolitan Museum of Art Open Access",
+    "url": "https://www.metmuseum.org/art/collection/search/436986"
+  },
+  "rembrandt-portrait": {
+    "file": "img_rembrandt-portrait.jpg",
+    "title": "Portrait of a Woman",
+    "artist": "Rembrandt (Rembrandt van Rijn)",
+    "date": "1633",
+    "medium": "Oil on wood",
+    "met_id": 437390,
+    "license": "CC0 - The Metropolitan Museum of Art Open Access",
+    "url": "https://www.metmuseum.org/art/collection/search/437390"
+  },
+  "renoir-flowers": {
+    "file": "img_renoir-flowers.jpg",
+    "title": "Still Life with Flowers and Prickly Pears",
+    "artist": "Auguste Renoir",
+    "date": "ca. 1885",
+    "medium": "Oil on canvas",
+    "met_id": 441104,
+    "license": "CC0 - The Metropolitan Museum of Art Open Access",
+    "url": "https://www.metmuseum.org/art/collection/search/441104"
+  },
+  "roesen-flowers": {
+    "file": "img_roesen-flowers.jpg",
+    "title": "Still Life: Flowers and Fruit",
+    "artist": "Severin Roesen",
+    "date": "1850–55",
+    "medium": "Oil on canvas",
+    "met_id": 11938,
+    "license": "CC0 - The Metropolitan Museum of Art Open Access",
+    "url": "https://www.metmuseum.org/art/collection/search/11938"
+  },
+  "seascape": {
+    "file": "img_seascape.jpg",
+    "title": "Seascape",
+    "artist": "Walter Shirlaw",
+    "date": "",
+    "medium": "Watercolor and charcoal on off-white laid paper",
+    "met_id": 12580,
+    "license": "CC0 - The Metropolitan Museum of Art Open Access",
+    "url": "https://www.metmuseum.org/art/collection/search/12580"
+  },
+  "tile": {
+    "file": "img_tile.jpg",
+    "title": "Tile",
+    "artist": "",
+    "date": "early 14th century",
+    "medium": "Stonepaste; modeled, inglaze painted in blue and luster-painted on opaque white glaze",
+    "met_id": 450370,
+    "license": "CC0 - The Metropolitan Museum of Art Open Access",
+    "url": "https://www.metmuseum.org/art/collection/search/450370"
+  },
+  "vangogh-wheat": {
+    "file": "img_vangogh-wheat.jpg",
+    "title": "Wheat Field with Cypresses",
+    "artist": "Vincent van Gogh",
+    "date": "1889",
+    "medium": "Oil on canvas",
+    "met_id": 436535,
+    "license": "CC0 - The Metropolitan Museum of Art Open Access",
+    "url": "https://www.metmuseum.org/art/collection/search/436535"
+  }
+}

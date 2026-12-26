@@ -22,6 +22,27 @@ const DICT = {
     lang_switch_label: "Switch to English",
     lang_switch_text: "EN",
 
+    hero_kicker: "معرض فني وبورصة UCJOY",
+    hero_credit: "أعمال فنية من المجموعة العامة لمتحف المتروبوليتان - للعرض التجريبي",
+    credit_prefix: "الصورة: ",
+    credit_suffix: " - متحف المتروبوليتان (CC0)",
+    money_link: "كيف يعمل المال؟",
+    money_title: "كيف يعمل المال؟",
+    money_lead: "نقاط وإعجابات مجانية، وصندوق مكافأة لكل لوحة يُقسَّم عند البيع.",
+    money_split_artist: "الفنان",
+    money_split_joyland: "Joy Land",
+    money_split_audience: "مكافأة الجمهور",
+    money_split_note: "العشرة بالمئة تُخصم من حصة Joy Land، وليس من حصة الفنان.",
+    money_1_title: "النقاط والإعجابات مجانية",
+    money_1_text: "تُكتسب من التفاعل مع الأعمال، ولا تُباع أبدا.",
+    money_2_title: "لكل لوحة صندوق مكافأة",
+    money_2_text: "يُقسَّم بين أصحاب أعلى النقاط على اللوحة عند بيعها.",
+    money_3_title: "عند البيع",
+    money_3_text: "65% للفنان، 25% لـ Joy Land، 10% مكافأة للجمهور.",
+    money_4_title: "حصة الجمهور رصيد محفظة",
+    money_4_text: "يُستخدم في شراء الفن أو كخصم، وليس نقدا.",
+    money_5_title: "أسعار البورصة أسعار طلب",
+    money_5_text: "ترتفع مع الطلب. ليست ورقة مالية قابلة للتداول، ولا تشتري Joy Land اللوحات مرة أخرى.",
     hero_title: "الفن.. حياة أجمل",
     hero_text:
       "اكتشف أعمالا فنية استثنائية، تعرف إلى الفنانين خلفها، وامتلك قطعة تحمل حكاية لا تتكرر.",
@@ -152,6 +173,27 @@ const DICT = {
     lang_switch_label: "التبديل إلى العربية",
     lang_switch_text: "عربي",
 
+    hero_kicker: "Art gallery and UCJOY bourse",
+    hero_credit: "Artworks from The Met Open Access collection - shown for this demo",
+    credit_prefix: "Image: ",
+    credit_suffix: " - The Metropolitan Museum of Art (CC0)",
+    money_link: "How the money works",
+    money_title: "How the money works",
+    money_lead: "Free points and likes, and a reward pool for every painting, split when it sells.",
+    money_split_artist: "Artist",
+    money_split_joyland: "Joy Land",
+    money_split_audience: "Audience reward",
+    money_split_note: "The 10% comes out of Joy Land's share, not the artist's.",
+    money_1_title: "Points and likes are free",
+    money_1_text: "Earned from engaging with the work, never sold.",
+    money_2_title: "Every painting has a reward pool",
+    money_2_text: "Split among its top point-holders when the painting sells.",
+    money_3_title: "On a sale",
+    money_3_text: "65% artist, 25% Joy Land, 10% audience reward.",
+    money_4_title: "The audience share is wallet credit",
+    money_4_text: "Spendable on art or as a discount, not cash.",
+    money_5_title: "Bourse prices are asking prices",
+    money_5_text: "They rise with demand. It is not a tradable security, and Joy Land does not buy works back.",
     hero_title: "Art.. A More Beautiful Life",
     hero_text:
       "Discover exceptional artworks, meet the artists behind them, and own a piece that carries a story told only once.",
@@ -387,7 +429,7 @@ function parseRoute() {
   const seg = path.split("/").filter(Boolean);
 
   if (!seg.length || seg[0] === "home") return { name: "home" };
-  if (seg[0] === "why" || seg[0] === "shop") return { name: "home", scrollTo: seg[0] };
+  if (seg[0] === "why" || seg[0] === "shop" || seg[0] === "money") return { name: "home", scrollTo: seg[0] };
   if (seg[0] === "gallery") {
     return {
       name: "gallery",
@@ -488,6 +530,7 @@ function workCard(item) {
   return (
     '<article class="work-card">' +
       '<a class="work-art" href="#painting/' + item.id + '" style="background:' + item.art + '" aria-label="' + escapeHtml(state.lang === "ar" ? item.title.ar : item.title.en) + '">' +
+        (item.image ? '<img src="' + item.image + '" alt="" loading="lazy">' : "") +
         '<span class="work-cat">' + escapeHtml(catName(item.category)) + "</span>" +
       "</a>" +
       '<div class="work-body">' +
@@ -563,13 +606,20 @@ async function renderPainting(id) {
   host.innerHTML =
     '<a class="back-link" href="#gallery"><span class="back-arrow">' + ICONS.back + "</span>" + t("back_gallery") + "</a>" +
     '<div class="detail">' +
-      '<div class="detail-art" style="background:' + item.art + '"><span class="work-cat">' + escapeHtml(catName(item.category)) + "</span></div>" +
+      '<div class="detail-art" style="background:' + item.art + '">' +
+        (item.image ? '<img src="' + item.image + '" alt="">' : "") +
+        '<span class="work-cat">' + escapeHtml(catName(item.category)) + "</span>" +
+      "</div>" +
       '<div class="detail-info">' +
         '<h1 class="detail-title">' + escapeHtml(isAr ? item.title.ar : item.title.en) + "</h1>" +
         '<p class="detail-artist"><a href="#artist/' + item.artist.id + '">' + escapeHtml(isAr ? item.artist.name.ar : item.artist.name.en) + "</a></p>" +
         '<p class="detail-size">' + wrapDigits(escapeHtml(isAr ? item.size.ar : item.size.en)) + "</p>" +
         '<p class="detail-desc">' + escapeHtml(isAr ? item.desc.ar : item.desc.en) + "</p>" +
         '<p class="detail-price">' + priceHTML(item.price) + "</p>" +
+        (item.credit
+          ? '<p class="detail-credit">' + t("credit_prefix") + escapeHtml(item.credit.title) +
+            (item.credit.artist ? " - " + escapeHtml(item.credit.artist) : "") + t("credit_suffix") + "</p>"
+          : "") +
         '<div class="detail-actions">' +
           '<a class="btn btn-gold" href="#checkout/' + item.id + '">' + t("buy_btn") + "</a>" +
           '<a class="btn btn-ghost" href="#artist/' + item.artist.id + '">' + t("view_artist") + "</a>" +

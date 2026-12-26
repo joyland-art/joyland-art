@@ -1,5 +1,5 @@
 /* Joy Land Art — service worker (offline shell) */
-const CACHE = "joyland-art-v2";
+const CACHE = "joyland-art-v3";
 const ASSETS = [
   "./",
   "./index.html",

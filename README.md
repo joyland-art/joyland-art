@@ -30,14 +30,16 @@ from disk also works; only the service worker stays off.
 
 | File | Owns | Rough size |
 | --- | --- | --- |
-| `index.html` | All markup for all eight views, in one document. No logic beyond `data-i18n` keys. | 325 lines |
-| `style.css` | All styling: design tokens, layout, RTL/LTR, responsive breakpoints. Mobile first. | 1434 lines |
-| `script.js` | Translation dictionary (`DICT`), hash router, view renderers, event wiring. Contains no storage access. | 1020 lines |
-| `api.js` | **The mock API layer.** The only file that reads or writes data. Swap this file's internals for HTTP calls. | 537 lines |
+| `index.html` | All markup for all eight views, in one document. No logic beyond `data-i18n` keys. | 406 lines |
+| `style.css` | All styling: design tokens, layout, RTL/LTR, responsive breakpoints. Mobile first. | 1756 lines |
+| `script.js` | Translation dictionary (`DICT`), hash router, view renderers, event wiring. Contains no storage access. | 1075 lines |
+| `api.js` | **The mock API layer.** The only file that reads or writes data. Swap this file's internals for HTTP calls. | 557 lines |
 | `manifest.json` | PWA manifest: name, direction, language, display mode, theme colours, icons. | 27 lines |
 | `sw.js` | Service worker: precaches the shell, serves cache-first, falls back to `index.html`. | 44 lines |
 | `icons/icon-192.png`, `icons/icon-512.png` | App icons generated from the CSS wheel logo. | — |
-| `README.md` | This document. | 373 lines |
+| `img/` | Ten JPEGs (CC0, The Met Open Access) used by the hero wall, the category cards, the "why" strip and the artwork records. Pre-sized so the first paint stays light. | 10 files, 1.7 MB |
+| `img/manifest.json` | Per-file title, artist, date, Met object id and licence. The source of the credit lines the app shows. | 10 entries |
+| `README.md` | This document. | — |
 
 Views are switched by URL hash, so deep links and the back button work:
 
@@ -354,7 +356,7 @@ content changes.
 | Join form: validation, errors, success state | Built | replace `joinArtist` with a real endpoint |
 | Bilingual AR/EN with RTL/LTR | Built | — |
 | PWA install, offline shell | Built | — |
-| Images | CSS gradients as placeholders | put `url(...)` in each painting's `art` field |
+| Images | Ten CC0 Met files in `img/`, wired into the artwork records and the home page | replace with the real catalogue photography, keep the `credit` object per work |
 | Accounts, login, saved works | Not built (not in scope) | add auth, then a `me` endpoint |
 | Payment gateway | Placeholder | connect Paymob / Fawry / Stripe, return `checkoutUrl` |
 | Terms and privacy pages | Links only | real pages, linked from the footer |
@@ -371,3 +373,56 @@ content changes.
 
 The visible "prototype / nothing is charged" strip and the bourse disclaimer are the only demo
 markers; remove them when the real backend and gateway are connected.
+
+
+## 13. The home page, piece by piece
+
+The home page is built to read as a gallery wall, not a landing page with a hero image.
+
+| Block | Markup | What it does |
+| --- | --- | --- |
+| Hero stage | `.hero-stage` → `.hero-copy` + `.hero-art` | Two columns from 1024px, one column below. The copy column carries the kicker, `h1`, one paragraph and the two CTAs. |
+| Art wall | `.hero-art` → `.hero-wall` + `.hero-portrait` | A warm wall panel (`.hero-wall`, rounded, with a floor strip and a soft top light) holds three framed works (`.frame-a/b/c`) and one bronze (`.hero-sculpture`). The fourth work (`.hero-portrait`) sits outside the panel and bleeds off the page edge, so the hero reads as a crop of a room. The panel clips its own contents; the hero clips the portrait. |
+| Category seam | `.cat-seam` → `.cat-bar` → `.cat-list` | Pills on the seam between hero and the next section, pulled up with a negative margin. One row and horizontally scrollable on wide screens; it wraps to as many rows as it needs below 1024px, so no pill is ever cut mid-word. |
+| Category cards | `.shop-grid` → `.shop-card` → `.shop-media` | Four cards, each with its own soft gradient, a framed image and one line of copy. |
+| Why band | `.why-band` → `.why-strip` + `.why-card` | Dark band: a strip of six real thumbnails, then the three feature cards. |
+| Money explainer | `#money` → `.money` → `.split` + `.money-list` | The 65 / 25 / 10 split as a single bar, then five numbered points. The bourse page links here (`.bourse-more`). |
+
+Three rules the CSS depends on:
+
+1. Every framed image is a `<figure>` with `overflow: hidden` and a fixed `aspect-ratio`, so swapping a file cannot break the wall.
+2. The art pieces are positioned with logical properties (`inset-inline-start`), so the wall mirrors correctly in RTL without a second stylesheet.
+3. The hero stage uses `grid-template-columns: minmax(0, 1fr)` and `.hero-stage > * { min-width: 0 }`. Without that, the pill row's intrinsic width pushes the whole grid wider than the viewport and the copy gets clipped.
+
+## 14. Images and licences
+
+Every image in `img/` is a public-domain file from **The Metropolitan Museum of Art Open Access** programme, released CC0. They are downloaded and stored with the app; nothing is hotlinked, so the demo works offline and cannot break when a remote URL changes.
+
+| File | Work | Artist | Date | Met object |
+| --- | --- | --- | --- | --- |
+| `img_vangogh-wheat.jpg` | Wheat Field with Cypresses | Vincent van Gogh | 1889 | 436535 |
+| `img_renoir-flowers.jpg` | Still Life with Flowers and Prickly Pears | Auguste Renoir | ca. 1885 | 441104 |
+| `img_fantin-flowers.jpg` | Still Life with Flowers and Fruit | Henri Fantin-Latour | 1866 | 436293 |
+| `img_roesen-flowers.jpg` | Still Life: Flowers and Fruit | Severin Roesen | 1850-55 | 11938 |
+| `img_massys-portrait.jpg` | Portrait of a Woman | Quinten Massys | ca. 1520 | 436986 |
+| `img_rembrandt-portrait.jpg` | Portrait of a Woman | Rembrandt (Rembrandt van Rijn) | 1633 | 437390 |
+| `img_seascape.jpg` | Seascape | Walter Shirlaw | - | 12580 |
+| `img_bronze-man.jpg` | Bronze statue of a man | Greek | ca. mid-2nd-1st century BCE | 257580 |
+| `img_eros-bronze.jpg` | Bronze statue of Eros sleeping | Greek | 3rd-2nd century BCE | 254502 |
+| `img_tile.jpg` | Tile | - | early 14th century | 450370 |
+
+The same facts live in `img/manifest.json`, and each artwork record in `api.js` carries a `credit` object (`title`, `artist`, `museum`, `license`) that the artwork page prints under the image. **These are demo works standing in for the real catalogue.** They are not the works the artists on this platform made, no artist profile in the app is attached to them, and the hero carries the line `hero_credit` ("Artworks from The Met Open Access collection - shown for this demo"). Replace the files and the `credit` objects together when the real catalogue arrives, and keep that line until it does.
+
+## 15. The money model as the page states it
+
+The `#money` section states the model in five points, in both languages, with the exact wording in `DICT` (`money_1_*` … `money_5_*`):
+
+1. **Points and likes are free.** Earned by engaging with the work, never sold.
+2. **Every painting has a reward pool.** Split among its top point-holders when the painting sells.
+3. **On a sale:** 65% artist, 25% Joy Land, 10% audience reward.
+4. **The audience share is wallet credit.** Spendable on art or as a discount, not cash.
+5. **Bourse prices are asking prices.** They rise with demand; it is not a tradable security and Joy Land does not buy works back.
+
+The split note under the bar (`money_split_note`) adds the part that is easy to get wrong: **the 10% comes out of Joy Land's share, not the artist's.**
+
+None of this is enforced in code yet. There is no wallet, no ledger and no payout: the bourse keeps likes and points per device in `localStorage` (`joyland.bourse.v1`) and the section is explanatory copy. When the model goes live it needs a server-side ledger, one like per verified member, a per-painting pool that closes at sale, and a wallet balance the checkout can spend. Do not ship the copy without the ledger.

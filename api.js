@@ -117,6 +117,8 @@
   const PAINTINGS = [
     {
       id: "golden",
+      image: "img/img_renoir-flowers.jpg",
+      credit: { title: "Still Life with Flowers and Prickly Pears", artist: "Auguste Renoir", museum: "The Metropolitan Museum of Art", license: "CC0" },
       title: { ar: "الألوان الذهبية", en: "Golden Colours" },
       artistId: "sara",
       category: "paintings",
@@ -131,6 +133,8 @@
     },
     {
       id: "breeze",
+      image: "img/img_seascape.jpg",
+      credit: { title: "Seascape", artist: "Walter Shirlaw", museum: "The Metropolitan Museum of Art", license: "CC0" },
       title: { ar: "نسيم البحر", en: "Sea Breeze" },
       artistId: "ahmed",
       category: "paintings",
@@ -145,6 +149,8 @@
     },
     {
       id: "desert",
+      image: "img/img_vangogh-wheat.jpg",
+      credit: { title: "Wheat Field with Cypresses", artist: "Vincent van Gogh", museum: "The Metropolitan Museum of Art", license: "CC0" },
       title: { ar: "الصحراء الهادئة", en: "The Quiet Desert" },
       artistId: "laila",
       category: "paintings",
@@ -159,6 +165,8 @@
     },
     {
       id: "palms",
+      image: "img/img_roesen-flowers.jpg",
+      credit: { title: "Still Life: Flowers and Fruit", artist: "Severin Roesen", museum: "The Metropolitan Museum of Art", license: "CC0" },
       title: { ar: "ظل النخيل", en: "Shadow of the Palms" },
       artistId: "sara",
       category: "paintings",
@@ -172,6 +180,8 @@
     },
     {
       id: "clay",
+      image: "img/img_eros-bronze.jpg",
+      credit: { title: "Bronze statue of Eros sleeping", artist: "Unknown", museum: "The Metropolitan Museum of Art", license: "CC0" },
       title: { ar: "رقصة الطين", en: "Clay Dance" },
       artistId: "mona",
       category: "sculptures",
@@ -185,6 +195,8 @@
     },
     {
       id: "arabic-line",
+      image: "img/img_tile.jpg",
+      credit: { title: "Tile from a Frieze", artist: "Unknown", museum: "The Metropolitan Museum of Art", license: "CC0" },
       title: { ar: "خط عربي حر", en: "Free Arabic Line" },
       artistId: "karim",
       category: "design",
@@ -198,6 +210,8 @@
     },
     {
       id: "digital-city",
+      image: "img/img_tile.jpg",
+      credit: { title: "Tile from a Frieze", artist: "Unknown", museum: "The Metropolitan Museum of Art", license: "CC0" },
       title: { ar: "مدينة رقمية", en: "Digital City" },
       artistId: "ahmed",
       category: "digital",
@@ -211,6 +225,8 @@
     },
     {
       id: "layers",
+      image: "img/img_fantin-flowers.jpg",
+      credit: { title: "Still Life with Flowers and Fruit", artist: "Henri Fantin-Latour", museum: "The Metropolitan Museum of Art", license: "CC0" },
       title: { ar: "طبقات", en: "Layers" },
       artistId: "laila",
       category: "mixed",
@@ -224,6 +240,8 @@
     },
     {
       id: "basket",
+      image: "img/img_roesen-flowers.jpg",
+      credit: { title: "Still Life: Flowers and Fruit", artist: "Severin Roesen", museum: "The Metropolitan Museum of Art", license: "CC0" },
       title: { ar: "سلة من القش", en: "Straw Basket" },
       artistId: "mona",
       category: "handmade",
@@ -260,6 +278,8 @@
       size: painting.size,
       desc: painting.desc,
       art: painting.art,
+      image: painting.image || null,
+      credit: painting.credit ? clone(painting.credit) : null,
       bourse: painting.bourse ? { likes: painting.bourse.likes, change: painting.bourse.change } : null
     };
   }
