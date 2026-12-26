@@ -2236,3 +2236,36 @@ body.sheet-open { overflow: hidden; }
   .hbourse { padding: 12px 0 56px; }
   .hselected { padding: 10px 0 56px; }
 }
+
+
+/* ---- phone hero: real artwork at a real size, live copy over it ---- */
+@media (max-width: 640px) {
+  .hero-band {
+    height: 268px;
+    padding: 0 20px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    background: #2B1F17 url("img/img_hero-gallery.jpg") center 44% / cover no-repeat;
+  }
+  .hero-band::before {
+    background: linear-gradient(180deg, rgba(24,17,12,.10) 0%, rgba(24,17,12,.22) 26%, rgba(24,17,12,.66) 58%, rgba(24,17,12,.92) 100%);
+  }
+  .hero-band::after { display: none; }
+  .hero-band .sr-only {
+    position: static; width: auto; height: auto; margin: 0;
+    overflow: visible; clip: auto; clip-path: none; white-space: normal;
+  }
+  .hero-band h1 {
+    position: relative; z-index: 2;
+    font-size: 30px; line-height: 1.22; color: #fff;
+    text-shadow: 0 2px 14px rgba(0,0,0,.45);
+  }
+  .hero-band p {
+    position: relative; z-index: 2;
+    margin-top: 8px; font-size: 14px; line-height: 1.6;
+    color: rgba(255,255,255,.93); text-shadow: 0 1px 10px rgba(0,0,0,.4);
+    max-width: 30ch;
+  }
+}
