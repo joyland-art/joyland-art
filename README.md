@@ -388,22 +388,24 @@ markers; remove them when the real backend and gateway are connected.
 
 ## 13. The home page, piece by piece
 
-The home page is built to read as a gallery wall, not a landing page with a hero image.
+The home page follows the client's own mockup: a painted hero, then the bourse as a shop window,
+then the gallery. Order and weights matter here; the client reviews it visually.
 
 | Block | Markup | What it does |
 | --- | --- | --- |
-| Hero stage | `.hero-stage` → `.hero-copy` + `.hero-art` | Two columns from 1024px, one column below. The copy column carries the kicker, `h1`, one paragraph and the two CTAs. |
-| Art wall | `.hero-art` → `.hero-wall` + `.hero-portrait` | A warm wall panel (`.hero-wall`, rounded, with a floor strip and a soft top light) holds three framed works (`.frame-a/b/c`) and one bronze (`.hero-sculpture`). The fourth work (`.hero-portrait`) sits outside the panel and bleeds off the page edge, so the hero reads as a crop of a room. The panel clips its own contents; the hero clips the portrait. |
-| Category seam | `.cat-seam` → `.cat-bar` → `.cat-list` | Pills on the seam between hero and the next section, pulled up with a negative margin. One row and horizontally scrollable on wide screens; it wraps to as many rows as it needs below 1024px, so no pill is ever cut mid-word. |
-| Category cards | `.shop-grid` → `.shop-card` → `.shop-media` | Four cards, each with its own soft gradient, a framed image and one line of copy. |
-| Why band | `.why-band` → `.why-strip` + `.why-card` | Dark band: a strip of six real thumbnails, then the three feature cards. |
-| Money explainer | `#money` → `.money` → `.split` + `.money-list` | The 65 / 25 / 10 split as a single bar, then five numbered points. The bourse page links here (`.bourse-more`). |
+| Hero band | `.hero` → `.hero-band` | Full-bleed painted band taken from the client's mockup (`img/hero-mockup.jpg`, 1200x262). On desktop the headline and subline are baked into the picture and the live `h1`/paragraph are `.sr-only`, so screen readers still get the text and the page keeps one `h1`. From 640px down the band switches to the art-only crop (`img/img_hero-gallery.jpg`) at 268px tall with the live headline and subline in white over a dark gradient, because the baked type is unreadable at phone width. |
+| Hero CTA | `.hero-cta` → `.btn-primary` | One orange button, «اكتشف المعرض», below the band. The mockup's own buttons are cropped out of the band so two button rows never appear. |
+| Category bar | `.cat-seam` → `.cat-bar` → `.cat-list` | White pill bar on the seam under the CTA. One row and horizontally scrollable on wide screens; it wraps below 1024px so no pill is cut mid-word. |
+| Bourse teaser | `#home-bourse` → `#homeBourse`, `.pf-card`, `#homePerf` | Three numbered painting cards (growth, price, buy / gift / heart), the dark-green «محفظتى» card, and the index chart card. All figures are illustrative and the section carries the `demo-note` line. |
+| Selected works | `#home-selected` → `#homeSelected` | Six painting cards with the «السعر عند الاستثمار» label and a details button. |
+| Three blocks | `#home-blocks` → `.ht-card` | Navy, orange and green feature blocks, each with one image and one short paragraph. |
+| Footer | `footer` → `#newsForm` | Brand and social row, three link columns, newsletter form (client-side toast only, no list behind it), rights line. |
 
 Three rules the CSS depends on:
 
-1. Every framed image is a `<figure>` with `overflow: hidden` and a fixed `aspect-ratio`, so swapping a file cannot break the wall.
-2. The art pieces are positioned with logical properties (`inset-inline-start`), so the wall mirrors correctly in RTL without a second stylesheet.
-3. The hero stage uses `grid-template-columns: minmax(0, 1fr)` and `.hero-stage > * { min-width: 0 }`. Without that, the pill row's intrinsic width pushes the whole grid wider than the viewport and the copy gets clipped.
+1. Every framed image is a `<figure>` with `overflow: hidden` and a fixed `aspect-ratio`, so swapping a file cannot break the layout.
+2. Everything is positioned with logical properties (`inset-inline-start`, `margin-inline`), so the page mirrors in RTL without a second stylesheet.
+3. Grid tracks are declared `minmax(0, 1fr)` with `> * { min-width: 0 }`. Without that the pill row's intrinsic width pushes the grid wider than the viewport and the copy gets clipped.
 
 ## 14. Images and licences
 
@@ -422,22 +424,26 @@ Every image in `img/` is a public-domain file from **The Metropolitan Museum of 
 | `img_eros-bronze.jpg` | Bronze statue of Eros sleeping | Greek | 3rd-2nd century BCE | 254502 |
 | `img_tile.jpg` | Tile | - | early 14th century | 450370 |
 
+Two files in `img/` are **not** museum works: `img/hero-mockup.jpg` and `img/img_hero-gallery.jpg` are crops of the client's own mockup artwork, supplied by him as the design target. They are his to use; keep them out of the CC0 table above and out of `img/manifest.json`.
+
 The same facts live in `img/manifest.json`, and each artwork record in `api.js` carries a `credit` object (`title`, `artist`, `museum`, `license`) that the artwork page prints under the image. **These are demo works standing in for the real catalogue.** They are not the works the artists on this platform made, no artist profile in the app is attached to them, and the hero carries the line `hero_credit` ("Artworks from The Met Open Access collection - shown for this demo"). Replace the files and the `credit` objects together when the real catalogue arrives, and keep that line until it does.
 
 ## 15. The money model as the page states it
 
-All of this is copy on the home page (`#money`), in both languages, with the wording held in `DICT`. **None of it is enforced in code.** There is no wallet, no ledger, no points ledger per member, no gift payment, no host payout and no resale flow. The bourse keeps likes and points per device in `localStorage` (`joyland.bourse.v1`); the leaderboard on each painting page is demo data from `api.js`; the gift picker charges nothing. Do not put this model in front of a real buyer until the ledger exists.
+All of this is copy, in both languages, with the wording held in `DICT`. **None of it is enforced in code.** There is no wallet, no points ledger per member, no gift payment, no host payout and no resale flow. The bourse keeps likes and points per device in `localStorage` (`joyland.bourse.v1`); the leaderboard on each painting page is demo data from `api.js`; the gift picker charges nothing. Do not put this model in front of a real buyer until the ledger exists.
 
-**The split on a sale.** 65% artist, 25% Joy Land, 10% audience reward. The 10% is taken out of Joy Land's share, not the artist's.
+**The legal line the copy is written to.** Joy Land Art sells a whole painting, never a share of one, and never promises a return. Everything below is phrased to stay inside that. Keep it that way: no share language, no buy-back at a higher price, no «the value does not fall», and every growth or return figure marked as an example.
 
-**Point weights.** Like 1, comment 3, share 5, attending an exhibition 20, purchase 200. A gift gives 1 point per 10 EGP of its price.
+**The split on a sale.** 65% to the artist and 25% to Joy Land. The remaining 10% comes out of Joy Land's share and funds the audience reward pool, so it is a marketing reward from the company, not a share of the painting and not a charge on the artist or the buyer.
 
-**The pool and its split.** Every painting has a reward pool, and every painting has a leaderboard of its top point-holders. When the painting sells, its pool is split: 1st takes 30%, 2nd 15%, 3rd 10%, ranks 4 to 10 take 5% each, and the remainder carries over to that painting's next pool. The page works the example through: a 10,000 EGP sale gives a pool of 1,000; 300 + 150 + 100 + (7 x 50 = 350) = 900, so 100 carries over.
+**Point weights.** Like 1, comment 3, share 5, attending an exhibition 20, purchase 200. A gift gives 1 point per 10 EGP of its price. Points are earned by hosting, viewing, sharing and promoting, and redeemed for discounts, free hosting or invitations. They are never sold, never paid as cash, and never convert into a share of any painting.
 
-**The host.** A host who displays a painting gets a separate 5% of the sale price as a cash commission when it sells through them. That is not paid from the audience pool.
+**The pool and its split.** Every painting has a marketing reward pool funded by Joy Land, and a leaderboard of its top point-holders. When the painting sells, the pool is split: 1st 30%, 2nd 15%, 3rd 10%, ranks 4 to 10 take 5% each, and the remainder carries over to that painting's next pool. The page works the example through: a 10,000 EGP sale gives a pool of 1,000; 300 + 150 + 100 + (7 x 50 = 350) = 900, so 100 carries over.
 
-**Gifts.** A gift buys visibility and influence only: a badge, the gifter's name on the painting's plaque, first option to buy, and an invitation to the exhibition. A gift does not buy a share of the painting's profit, and the page says so in those words.
+**The host.** A host who displays a painting - at home, in a gallery or on their channels - is paid a fixed cash fee for hosting and marketing, agreed in advance and shown as a service fee. It is not a percentage of the sale price or of any profit, and it does not come out of the audience pool.
 
-**The buyer's side.** Resale through the bourse years later is allowed, and the bourse takes a commission on each sale; Joy Land is not the buyer. A trade-in toward a more expensive painting is available at a valuation agreed at the time. The copy carries no promised return and no guarantee that the value will not fall, and neither should anything added later.
+**Gifts.** A gift buys visibility and influence only: a badge, the gifter's name on the painting's plaque, first option to buy, and an invitation to the exhibition. A gift does not buy a share of the painting or its profit, and the page says so in those words. The picker offers four tiers (250 / 500 / 1,000 / 2,500 EGP, worth 25 / 50 / 100 / 250 points) and charges nothing.
 
-**What a backend needs before this is real:** a points ledger with one entry per action (weighted as above), one like per verified member, a per-painting pool that closes at sale and carries its remainder forward, a wallet balance the checkout can spend, gift payments that credit points and the plaque, a host record per displayed work with its commission, and a resale flow with its commission and trade-in valuation. Until then the section explains the model; it does not run it.
+**The buyer's side.** The owner lists their painting on the bourse at an asking price they set, and a buyer buys at the agreed price. The bourse shows asking prices and completed sales separately, and Joy Land takes a commission on each sale; Joy Land is not the buyer and does not buy works back. A trade-in toward a more expensive painting is available at a valuation agreed at the time. The copy carries no promised return and no guarantee that the value will not fall, and neither should anything added later.
+
+**What a backend needs before this is real:** a points ledger with one entry per action (weighted as above), one like per verified member, a per-painting pool that closes at sale and carries its remainder forward, a wallet balance the checkout can spend, gift payments that credit points and the plaque, a host record per displayed work with its service fee, and a resale flow with its commission and trade-in valuation. Until then the section explains the model; it does not run it.
