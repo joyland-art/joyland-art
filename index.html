@@ -65,38 +65,16 @@
   <div class="view" id="view-home">
 
     <section class="hero" id="home">
-      <div class="hero-stage">
+      <div class="hero-band">
+        <h1 class="sr-only" data-i18n="hero_title">الفن.. حياة أجمل</h1>
+        <p class="sr-only" data-i18n="hero_text">اكتشف أعمالا فنية استثنائية، تعرف إلى الفنانين خلفها، وامتلك قطعة تحمل حكاية لا تتكرر.</p>
+      </div>
 
-        <div class="hero-copy">
-          <p class="hero-kicker" data-i18n="hero_kicker">معرض فني وبورصة UCJOY</p>
-          <h1 class="hero-title" data-i18n="hero_title">الفن.. حياة أجمل</h1>
-          <p class="hero-text" data-i18n="hero_text">اكتشف أعمالا فنية استثنائية، تعرف إلى الفنانين خلفها، وامتلك قطعة تحمل حكاية لا تتكرر.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#gallery" data-i18n="cta_gallery">اكتشف المعرض</a>
-            <a class="btn btn-gold" href="#bourse" id="bourseCta" data-i18n="cta_bourse">ادخل البورصة</a>
-          </div>
-        </div>
-
-        <div class="hero-art">
-          <div class="hero-wall">
-            <figure class="hero-frame frame-a">
-              <img src="img/img_vangogh-wheat.jpg" alt="" width="1200" height="955">
-            </figure>
-            <figure class="hero-frame frame-b">
-              <img src="img/img_renoir-flowers.jpg" alt="" width="976" height="1200">
-            </figure>
-            <figure class="hero-frame frame-c">
-              <img src="img/img_fantin-flowers.jpg" alt="" width="991" height="1200">
-            </figure>
-            <figure class="hero-sculpture">
-              <img src="img/img_eros-bronze.jpg" alt="" width="1200" height="900">
-            </figure>
-            <span class="hero-floor" aria-hidden="true"></span>
-          </div>
-          <figure class="hero-portrait">
-            <img src="img/img_rembrandt-portrait.jpg" alt="" width="890" height="1200">
-          </figure>
-        </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#gallery">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>
+          <span data-i18n="cta_gallery">اكتشف المعرض</span>
+        </a>
       </div>
 
       <div class="cat-seam">
@@ -108,66 +86,93 @@
       <p class="hero-credit" data-i18n="hero_credit">أعمال فنية من المجموعة العامة لمتحف المتروبوليتان - للعرض التجريبي</p>
     </section>
 
-    <section class="section shop" id="shop">
-      <div class="section-head">
-        <h2 class="section-title" data-i18n="shop_title">تسوق حسب القسم</h2>
-      </div>
-      <div class="shop-grid">
-        <a class="shop-card card-paintings" href="#gallery?cat=paintings">
-          <span class="shop-media"><img src="img/img_roesen-flowers.jpg" alt="" loading="lazy" width="1200" height="966"></span>
-          <span class="shop-card-title" data-i18n="sc_paintings_title">لوحات</span>
-          <span class="shop-card-sub" data-i18n="sc_paintings_sub">أعمال فنية أصلية</span>
-        </a>
-        <a class="shop-card card-products" href="#gallery">
-          <span class="shop-media"><img src="img/img_fantin-flowers.jpg" alt="" loading="lazy" width="991" height="1200"></span>
-          <span class="shop-card-title" data-i18n="sc_products_title">منتجات</span>
-          <span class="shop-card-sub" data-i18n="sc_products_sub">مطبوعات وهدايا فنية</span>
-        </a>
-        <a class="shop-card card-digital" href="#gallery?cat=digital">
-          <span class="shop-media"><img src="img/img_tile.jpg" alt="" loading="lazy" width="1200" height="1029"></span>
-          <span class="shop-card-title" data-i18n="sc_digital_title">فن رقمي</span>
-          <span class="shop-card-sub" data-i18n="sc_digital_sub">أعمال رقمية حديثة</span>
-        </a>
-        <a class="shop-card card-invest" href="#bourse">
-          <span class="shop-media"><img src="img/img_vangogh-wheat.jpg" alt="" loading="lazy" width="1200" height="955"></span>
-          <span class="shop-card-title" data-i18n="sc_invest_title">فرص استثمارية</span>
-          <span class="shop-card-sub" data-i18n="sc_invest_sub">استثمر في الفن</span>
-        </a>
+    <!-- ============ BOURSE TEASER ============ -->
+    <section class="section hbourse" id="home-bourse">
+      <div class="hb-wrap">
+        <div class="hb-head">
+          <h2 class="hb-title">
+            <span class="hb-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l3.5-4 3 2.5L20 7"/></svg>
+            </span>
+            <span data-i18n="hb_title">بورصة الفنون</span>
+          </h2>
+          <p class="hb-sub" data-i18n="hb_sub">ادعم .. اكتشف .. استثمر في الفن</p>
+        </div>
+
+        <div class="hb-grid">
+          <div class="hb-cards" id="homeBourse"></div>
+
+          <aside class="hb-side">
+            <div class="pf-card">
+              <h3 class="pf-title" data-i18n="hb_pf_title">محفظتى</h3>
+              <div class="pf-figure">
+                <img src="img/img_roesen-flowers.jpg" alt="" width="240" height="240">
+              </div>
+              <p class="pf-row"><span data-i18n="hb_pf_works">10 لوحات</span></p>
+              <p class="pf-row"><span data-i18n="hb_pf_buy">سعر الشراء</span> <bdi class="num">245,000</bdi> <span data-i18n="egp">جنيه</span></p>
+              <p class="pf-row pf-strong"><span data-i18n="hb_pf_est">التقييم التقديرى</span> <bdi class="num">290,000 - 310,000</bdi> <span data-i18n="egp">جنيه</span></p>
+              <p class="pf-row pf-est-note" data-i18n="hb_pf_est_note">تقديرى - ليس عرضا للبيع ولا وعدا بسعر.</p>
+              <a class="pf-cta" href="#bourse"><span data-i18n="hb_pf_cta">تفاصيل المجموعة</span><span class="arr" aria-hidden="true">←</span></a>
+            </div>
+
+            <div class="perf-card">
+              <h3 class="perf-title" data-i18n="hb_perf_title">مؤشر Joyland لفنون مصر</h3>
+              <p class="perf-range" data-i18n="hb_perf_range">من 1 إلى 26 ديسمبر 2026 - من عمليات بيع مكتملة</p>
+              <div class="perf-chart" id="homePerf" aria-hidden="true"></div>
+              <p class="perf-figure"><bdi class="num" dir="ltr">+12.5%</bdi> <span data-i18n="hb_perf_label">معدل النمو</span></p>
+              <a class="perf-cta" href="#bourse"><span data-i18n="hb_more">عرض المزيد من اللوحات</span><span class="arr" aria-hidden="true">←</span></a>
+            </div>
+          </aside>
+        </div>
+
+        <p class="demo-note" data-i18n="demo_note">أرقام توضيحية للعرض فقط - ليست وعدا بعائد ولا ضمانا لأى نتيجة.</p>
       </div>
     </section>
 
-    <section class="why-band" id="why">
-      <div class="why-inner">
-        <div class="why-head">
-          <h2 class="section-title section-title-light" data-i18n="why_title">لماذا Joy Land Art؟</h2>
+    <!-- ============ SELECTED WORKS ============ -->
+    <section class="section hselected" id="home-selected">
+      <div class="hs-wrap">
+        <div class="hs-head">
+          <h2 class="hs-title">
+            <span data-i18n="hs_title">أعمال مختارة بعناية</span>
+            <span class="hs-orn" aria-hidden="true"></span>
+          </h2>
+          <p class="hs-sub" data-i18n="hs_sub">لوحات فنية تعبر عن الجمال في أبهى صورة</p>
+          <a class="hs-all" href="#gallery"><span data-i18n="hs_all">عرض الكل</span><span class="arr" aria-hidden="true">←</span></a>
         </div>
+        <div class="hs-grid" id="homeSelected"></div>
+      </div>
+    </section>
 
-        <div class="why-strip" aria-hidden="true">
-          <span class="why-thumb"><img src="img/img_massys-portrait.jpg" alt="" loading="lazy"></span>
-          <span class="why-thumb"><img src="img/img_seascape.jpg" alt="" loading="lazy"></span>
-          <span class="why-thumb"><img src="img/img_roesen-flowers.jpg" alt="" loading="lazy"></span>
-          <span class="why-thumb"><img src="img/img_bronze-man.jpg" alt="" loading="lazy"></span>
-          <span class="why-thumb"><img src="img/img_tile.jpg" alt="" loading="lazy"></span>
-          <span class="why-thumb"><img src="img/img_renoir-flowers.jpg" alt="" loading="lazy"></span>
-        </div>
+    <!-- ============ THREE BLOCKS ============ -->
+    <section class="section htriple" id="home-blocks">
+      <div class="ht-wrap">
+        <article class="ht-card ht-navy">
+          <div class="ht-copy">
+            <h3 data-i18n="ht1_title">مجتمع الفنانين</h3>
+            <p data-i18n="ht1_text">انضم إلى مجتمعنا الفني وتبادل أعمالك مع جمهور واسع من محبي الفن.</p>
+            <a class="ht-btn" href="#join"><span data-i18n="ht1_cta">انضم الآن</span><span class="arr" aria-hidden="true">←</span></a>
+          </div>
+          <span class="ht-art" aria-hidden="true"><img src="img/img_vangogh-wheat.jpg" alt="" width="300" height="220"></span>
+        </article>
 
-        <div class="why-grid">
-          <article class="why-card" id="invest">
-            <span class="why-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
-            <h3 class="why-title" data-i18n="why_1_title">استثمر في الفن</h3>
-            <p class="why-text" data-i18n="why_1_text">فرص استثمارية في الأعمال الفنية مع تقارير تساعدك على قرار ذكي.</p>
-          </article>
-          <article class="why-card" id="philosophy">
-            <span class="why-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6.5 6.5 0 00-3.8 11.8c.6.5.9 1.1.9 1.9v.8h5.8v-.8c0-.8.3-1.4.9-1.9A6.5 6.5 0 0012 3z"/><path d="M9.5 20.5h5"/></svg></span>
-            <h3 class="why-title" data-i18n="why_2_title">فلسفتنا</h3>
-            <p class="why-text" data-i18n="why_2_text">نؤمن أن الفن يجعل الحياة أجمل، ونيسّر الوصول إليه لكل محب للأصيل.</p>
-          </article>
-          <article class="why-card" id="artists-note">
-            <span class="why-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3.2"/><circle cx="17" cy="10.5" r="2.6"/><path d="M3 19c.6-3 3-4.6 6-4.6s5.4 1.6 6 4.6"/><path d="M16 14.4c2.3.2 4 1.6 4.5 4.1"/></svg></span>
-            <h3 class="why-title" data-i18n="why_3_title">مجتمع الفنانين</h3>
-            <p class="why-text" data-i18n="why_3_text">انضم إلى مجتمع من الفنانين والمبدعين، وتواصل وشارك أعمالك.</p>
-          </article>
-        </div>
+        <article class="ht-card ht-orange">
+          <div class="ht-copy">
+            <h3 data-i18n="ht2_title">الاستثمار في الفن</h3>
+            <p data-i18n="ht2_text">اكتشف فرصا استثمارية في الأعمال الفنية، مع تقارير وتقييمات تساعدك على قرار أعمق.</p>
+            <a class="ht-btn" href="#money"><span data-i18n="ht2_cta">تعرف على الفرص</span><span class="arr" aria-hidden="true">←</span></a>
+          </div>
+          <span class="ht-art" aria-hidden="true"><img src="img/img_bronze-man.jpg" alt="" width="300" height="220"></span>
+        </article>
+
+        <article class="ht-card ht-green">
+          <div class="ht-copy">
+            <h3 data-i18n="ht3_title">قصص الفن</h3>
+            <p data-i18n="ht3_text">اكتشف الحكايات الملهمة وراء كل عمل فني.</p>
+            <a class="ht-btn" href="#gallery"><span data-i18n="ht3_cta">اقرأ المزيد</span><span class="arr" aria-hidden="true">←</span></a>
+          </div>
+          <span class="ht-art" aria-hidden="true"><img src="img/img_hero-gallery.jpg" alt="" width="300" height="220"></span>
+        </article>
       </div>
     </section>
 
@@ -207,6 +212,64 @@
             <p data-i18n="money_5_text">ترتفع مع الطلب. ليست ورقة مالية قابلة للتداول، ولا تشتري Joy Land اللوحات مرة أخرى.</p>
           </li>
         </ol>
+
+        <div class="money-grid">
+          <article class="money-card">
+            <h3 data-i18n="mw_title">أوزان النقاط</h3>
+            <p class="money-card-lead" data-i18n="mw_lead">لكل تفاعل وزن مختلف.</p>
+            <table class="pts-table">
+              <tbody>
+                <tr><th data-i18n="mw_like">إعجاب</th><td><bdi class="num">1</bdi></td></tr>
+                <tr><th data-i18n="mw_comment">تعليق</th><td><bdi class="num">3</bdi></td></tr>
+                <tr><th data-i18n="mw_share">مشاركة</th><td><bdi class="num">5</bdi></td></tr>
+                <tr><th data-i18n="mw_exhibition">حضور معرض</th><td><bdi class="num">20</bdi></td></tr>
+                <tr><th data-i18n="mw_purchase">شراء</th><td><bdi class="num">200</bdi></td></tr>
+                <tr><th data-i18n="mw_gift">هدية</th><td><bdi class="num">1</bdi> <span class="pts-note" data-i18n="mw_gift_unit">لكل 10 جنيه من سعرها</span></td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="money-card">
+            <h3 data-i18n="mp_title">كيف يُقسَّم صندوق اللوحة</h3>
+            <p class="money-card-lead" data-i18n="mp_lead">عند بيع اللوحة يُقسَّم صندوقها بين المتصدرين.</p>
+            <table class="pts-table">
+              <tbody>
+                <tr><th data-i18n="mp_r1">المركز الأول</th><td><bdi class="num">30%</bdi></td></tr>
+                <tr><th data-i18n="mp_r2">المركز الثاني</th><td><bdi class="num">15%</bdi></td></tr>
+                <tr><th data-i18n="mp_r3">المركز الثالث</th><td><bdi class="num">10%</bdi></td></tr>
+                <tr><th data-i18n="mp_r4">من الرابع إلى العاشر</th><td><bdi class="num">5%</bdi> <span class="pts-note" data-i18n="mp_each">لكل مركز</span></td></tr>
+                <tr><th data-i18n="mp_rest">الباقي</th><td class="pts-cell-text" data-i18n="mp_rest_v">يُرحَّل إلى صندوق اللوحة التالي</td></tr>
+              </tbody>
+            </table>
+            <p class="money-example" data-i18n="mp_example">مثال: لوحة بـ 10,000 جنيه، الصندوق 1,000 جنيه: 300 للأول، 150 للثاني، 100 للثالث، و7 × 50 = 350 لمن هم من الرابع إلى العاشر. المجموع 900، ويُرحَّل 100 إلى الصندوق التالي.</p>
+          </article>
+
+          <article class="money-card">
+            <h3 data-i18n="mh_title">المضيف</h3>
+            <p data-i18n="mh_text">من يعرض لوحة في مكانه يحصل على 5% من سعر البيع عمولة نقدية عند بيعها من خلاله. هذه النسبة منفصلة، ولا تُخصم من صندوق الجمهور.</p>
+          </article>
+
+          <article class="money-card">
+            <h3 data-i18n="mg_title">الهدايا</h3>
+            <p class="money-card-lead" data-i18n="mg_lead">الهدية تُدفع مقابل الظهور والتأثير، لا مقابل حصة.</p>
+            <ul class="money-bullets">
+              <li data-i18n="mg_1">شارة على حسابك.</li>
+              <li data-i18n="mg_2">اسمك على لوحة تعريف اللوحة.</li>
+              <li data-i18n="mg_3">أولوية في شراء اللوحة.</li>
+              <li data-i18n="mg_4">دعوة إلى المعرض.</li>
+            </ul>
+            <p class="money-strong" data-i18n="mg_note">الهدية لا تشتري حصة في ربح اللوحة.</p>
+          </article>
+
+          <article class="money-card">
+            <h3 data-i18n="mr_title">البيع وإعادة البيع</h3>
+            <ul class="money-bullets">
+              <li data-i18n="mr_1">يمكن إعادة بيع اللوحة عبر البورصة بعد سنوات. البورصة تأخذ عمولة على كل عملية بيع، وJoy Land لا تشتري اللوحة منك.</li>
+              <li data-i18n="mr_2">يمكن استبدال اللوحة بأخرى أغلى، بتقييم يُتفق عليه وقتها.</li>
+            </ul>
+            <p class="money-strong" data-i18n="mr_note">لا يوجد وعد بعائد، ولا ضمان ألا تنخفض القيمة.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -387,16 +450,53 @@
 </main>
 
 <footer class="site-footer" id="contact">
-  <p class="footer-line">
-    <span data-i18n="footer_rights">جميع الحقوق محفوظة</span>
-    <span class="sep" aria-hidden="true">|</span>
-    <a href="#terms" data-i18n="footer_terms">الشروط والأحكام</a>
-    <span class="dot" aria-hidden="true">-</span>
-    <a href="#privacy" data-i18n="footer_privacy">سياسة الخصوصية</a>
-    <span class="dot" aria-hidden="true">-</span>
-    <span class="footer-brand">Joy Land Art</span>
-  </p>
+  <div class="ft-wrap">
+    <div class="ft-brand">
+      <span class="ft-logo">
+        <span class="ft-wheel" aria-hidden="true"></span>
+        <span class="ft-name">Joy Land<small>ART</small></span>
+      </span>
+      <p class="ft-tag" data-i18n="ft_tag">مساحة تجمع الفن والفنانين ومحبي الاقتناء</p>
+      <div class="ft-social" aria-label="social">
+        <a href="#contact" aria-label="Facebook"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M13 22v-8h3l.5-3H13V9.2c0-.9.3-1.2 1.2-1.2H17V5.2C16.6 5.1 15.4 5 14.2 5 11.6 5 10 6.4 10 8.9V11H7v3h3v8h3z"/></svg></a>
+        <a href="#contact" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#contact" aria-label="YouTube"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M21 8.2c-.2-1.3-.8-2-2-2.2C17.2 5.7 14.9 5.6 12 5.6s-5.2.1-7 .4c-1.2.2-1.8.9-2 2.2C2.8 9.4 2.8 10.7 2.8 12s0 2.6.2 3.8c.2 1.3.8 2 2 2.2 1.8.3 4.1.4 7 .4s5.2-.1 7-.4c1.2-.2 1.8-.9 2-2.2.2-1.2.2-2.5.2-3.8s0-2.6-.2-3.8zM10.2 15V9l5 3-5 3z"/></svg></a>
+        <a href="#contact" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.5 8.5H3.8V20h2.7V8.5zM5.1 4a1.6 1.6 0 100 3.2 1.6 1.6 0 000-3.2zM20.2 13.6c0-3-1.6-4.4-3.7-4.4-1.7 0-2.5.9-2.9 1.6V8.5H10.9V20h2.7v-6.1c0-1.3.5-2.1 1.7-2.1s1.6.8 1.6 2.1V20h2.7v-6.4z"/></svg></a>
+      </div>
+    </div>
+
+    <div class="ft-links">
+      <h4 data-i18n="ft_links">روابط</h4>
+      <a href="#terms" data-i18n="footer_terms">الشروط والأحكام</a>
+      <a href="#privacy" data-i18n="footer_privacy">سياسة الخصوصية</a>
+      <a href="#contact" data-i18n="ft_faq">الأسئلة الشائعة</a>
+      <a href="#contact" data-i18n="ft_help">مساعدة تجمع الفن والفنانين ومحبي الاقتناء</a>
+    </div>
+
+    <div class="ft-news">
+      <h4 data-i18n="ft_news_title">اشترك في نشرتنا البريدية</h4>
+      <form class="ft-form" id="newsForm" novalidate>
+        <input type="email" id="newsEmail" data-i18n-ph="ft_news_ph" placeholder="أدخل بريدك الإلكتروني" aria-label="email">
+        <button type="submit" class="ft-send" aria-label="subscribe">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4L3 11l7 3 3 7 7-17z"/></svg>
+        </button>
+      </form>
+      <p class="ft-note" data-i18n="ft_news_note">نسخة تجريبية - لا يتم إرسال أى بريد.</p>
+      <p class="ft-rights"><span data-i18n="footer_rights">جميع الحقوق محفوظة</span> - <span class="footer-brand">Joy Land Art</span></p>
+    </div>
+  </div>
 </footer>
+
+<div class="sheet" id="giftSheet" hidden>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="giftSheetTitle">
+    <button class="sheet-x" id="giftClose" aria-label="&times;">&times;</button>
+    <h2 class="sheet-title" id="giftSheetTitle" data-i18n="gift_title">أهدِ هذه اللوحة</h2>
+    <p class="sheet-lead" data-i18n="gift_lead">اختر قيمة الهدية. النقاط تُحسب بواقع نقطة لكل 10 جنيه.</p>
+    <div class="gift-tiers" id="giftTiers"></div>
+    <p class="sheet-picked" id="giftPicked" hidden></p>
+    <p class="sheet-demo" data-i18n="gift_demo">نسخة تجريبية - لا يتم تحصيل أي مبلغ.</p>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 

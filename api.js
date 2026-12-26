@@ -255,6 +255,31 @@
     }
   ];
 
+  /* ---------------- Demo audience data ----------------
+     Names and points here are demo data. There is no accounts system
+     behind them: nothing here is earned per user, stored per user or paid out. */
+  const LEADER_HANDLES = [
+    "Sara M.", "Omar H.", "Layla K.", "Youssef A.", "Nour S.",
+    "Hana T.", "Karim B.", "Mona R.", "Ali F.", "Dina W."
+  ];
+  const LEADER_SHARE = [1, 0.72, 0.58, 0.47, 0.39, 0.33, 0.28, 0.24, 0.21, 0.18];
+
+  /* Gift tiers: 1 point per 10 EGP of the gift price. Demo only - no payment. */
+  const GIFT_TIERS = [
+    { egp: 250, points: 25 },
+    { egp: 500, points: 50 },
+    { egp: 1000, points: 100 },
+    { egp: 2500, points: 250 }
+  ];
+
+  function leadersFor(painting) {
+    const base =
+      (painting.bourse && painting.bourse.likes ? painting.bourse.likes * 7 : Math.round(painting.price / 40)) + 180;
+    return LEADER_HANDLES.map(function (name, i) {
+      return { rank: i + 1, name: name, points: Math.round(base * LEADER_SHARE[i]) };
+    });
+  }
+
   /* ---------------- Internal helpers ---------------- */
 
   function artistById(id) {
@@ -279,6 +304,7 @@
       desc: painting.desc,
       art: painting.art,
       image: painting.image || null,
+      leaders: leadersFor(painting),
       credit: painting.credit ? clone(painting.credit) : null,
       bourse: painting.bourse ? { likes: painting.bourse.likes, change: painting.bourse.change } : null
     };
@@ -375,6 +401,12 @@
         })[0];
         if (!found) throw new Error("PAINTING_NOT_FOUND");
         return decorate(found);
+      });
+    },
+
+    listGiftTiers: function () {
+      return wait(60).then(function () {
+        return clone(GIFT_TIERS);
       });
     },
 

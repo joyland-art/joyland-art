@@ -43,6 +43,86 @@ const DICT = {
     money_4_text: "يُستخدم في شراء الفن أو كخصم، وليس نقدا.",
     money_5_title: "أسعار البورصة أسعار طلب",
     money_5_text: "ترتفع مع الطلب. ليست ورقة مالية قابلة للتداول، ولا تشتري Joy Land اللوحات مرة أخرى.",
+    mw_title: "أوزان النقاط",
+    mw_lead: "لكل تفاعل وزن مختلف.",
+    mw_like: "إعجاب",
+    mw_comment: "تعليق",
+    mw_share: "مشاركة",
+    mw_exhibition: "حضور معرض",
+    mw_purchase: "شراء",
+    mw_gift: "هدية",
+    mw_gift_unit: "لكل 10 جنيه من سعرها",
+    mp_title: "كيف يُقسَّم صندوق اللوحة",
+    mp_lead: "عند بيع اللوحة يُقسَّم صندوقها بين المتصدرين.",
+    mp_r1: "المركز الأول",
+    mp_r2: "المركز الثاني",
+    mp_r3: "المركز الثالث",
+    mp_r4: "من الرابع إلى العاشر",
+    mp_each: "لكل مركز",
+    mp_rest: "الباقي",
+    mp_rest_v: "يُرحَّل إلى صندوق اللوحة التالي",
+    mp_example: "مثال: لوحة بـ 10,000 جنيه، الصندوق 1,000 جنيه: 300 للأول، 150 للثاني، 100 للثالث، و7 × 50 = 350 لمن هم من الرابع إلى العاشر. المجموع 900، ويُرحَّل 100 إلى الصندوق التالي.",
+    mh_title: "المضيف",
+    mh_text: "من يعرض لوحة في مكانه يحصل على 5% من سعر البيع عمولة نقدية عند بيعها من خلاله. هذه النسبة منفصلة، ولا تُخصم من صندوق الجمهور.",
+    mg_title: "الهدايا",
+    mg_lead: "الهدية تُدفع مقابل الظهور والتأثير، لا مقابل حصة.",
+    mg_1: "شارة على حسابك.",
+    mg_2: "اسمك على لوحة تعريف اللوحة.",
+    mg_3: "أولوية في شراء اللوحة.",
+    mg_4: "دعوة إلى المعرض.",
+    mg_note: "الهدية لا تشتري حصة في ربح اللوحة.",
+    mr_title: "البيع وإعادة البيع",
+    mr_1: "يمكن إعادة بيع اللوحة عبر البورصة بعد سنوات. البورصة تأخذ عمولة على كل عملية بيع، وJoy Land لا تشتري اللوحة منك.",
+    mr_2: "يمكن استبدال اللوحة بأخرى أغلى، بتقييم يُتفق عليه وقتها.",
+    mr_note: "لا يوجد وعد بعائد، ولا ضمان ألا تنخفض القيمة.",
+    lb_title: "المتصدرون",
+    lb_lead: "أصحاب أعلى النقاط على هذه اللوحة.",
+    lb_points: "نقطة",
+    lb_pool: "صندوق اللوحة عند البيع",
+    lb_pool_note: "10% من سعر البيع، من حصة Joy Land.",
+    lb_demo: "قائمة تجريبية: الأسماء والنقاط للعرض فقط.",
+    gift_btn: "أهدِ",
+    gift_title: "أهدِ هذه اللوحة",
+    gift_lead: "اختر قيمة الهدية. النقاط تُحسب بواقع نقطة لكل 10 جنيه.",
+    gift_demo: "نسخة تجريبية - لا يتم تحصيل أي مبلغ.",
+    gift_picked: "اخترت هدية بقيمة {egp} - {pts} نقطة. لم يُخصم أي مبلغ.",
+    hb_title: "بورصة الفنون",
+    hb_sub: "ادعم .. اكتشف .. استثمر في الفن",
+    hb_pf_title: "محفظتى",
+    hb_pf_works: "10 لوحات",
+    hb_pf_buy: "سعر الشراء",
+    hb_pf_est: "التقييم التقديرى",
+    hb_pf_est_note: "تقديرى - ليس عرضا للبيع ولا وعدا بسعر.",
+    hb_pf_cta: "تفاصيل المجموعة",
+    hb_perf_title: "مؤشر Joyland لفنون مصر",
+    hb_perf_range: "من 1 إلى 26 ديسمبر 2026 - من عمليات بيع مكتملة",
+    hb_perf_label: "معدل النمو",
+    hb_more: "عرض المزيد من اللوحات",
+    demo_note: "أرقام توضيحية للعرض فقط - ليست وعدا بعائد ولا ضمانا لأى نتيجة.",
+    hs_title: "أعمال مختارة بعناية",
+    hs_sub: "لوحات فنية تعبر عن الجمال في أبهى صورة",
+    hs_all: "عرض الكل",
+    ht1_title: "مجتمع الفنانين",
+    ht1_text: "انضم إلى مجتمعنا الفني وتبادل أعمالك مع جمهور واسع من محبي الفن.",
+    ht1_cta: "انضم الآن",
+    ht2_title: "الاستثمار في الفن",
+    ht2_text: "اكتشف فرصا استثمارية في الأعمال الفنية، مع تقارير وتقييمات تساعدك على قرار أعمق.",
+    ht2_cta: "تعرف على الفرص",
+    ht3_title: "قصص الفن",
+    ht3_text: "اكتشف الحكايات الملهمة وراء كل عمل فني.",
+    ht3_cta: "اقرأ المزيد",
+    ft_tag: "مساحة تجمع الفن والفنانين ومحبي الاقتناء",
+    ft_links: "روابط",
+    ft_faq: "الأسئلة الشائعة",
+    ft_help: "مساعدة تجمع الفن والفنانين ومحبي الاقتناء",
+    ft_news_title: "اشترك في نشرتنا البريدية",
+    ft_news_ph: "أدخل بريدك الإلكتروني",
+    ft_news_note: "نسخة تجريبية - لا يتم إرسال أى بريد.",
+    buy_word: "اشتري",
+    gift_support: "هدية دعم",
+    details_btn: "تفاصيل العمل",
+    price_invest: "السعر عند الاستثمار",
+    news_toast: "نسخة تجريبية - لم يتم تسجيل أى بريد.",
     hero_title: "الفن.. حياة أجمل",
     hero_text:
       "اكتشف أعمالا فنية استثنائية، تعرف إلى الفنانين خلفها، وامتلك قطعة تحمل حكاية لا تتكرر.",
@@ -194,6 +274,86 @@ const DICT = {
     money_4_text: "Spendable on art or as a discount, not cash.",
     money_5_title: "Bourse prices are asking prices",
     money_5_text: "They rise with demand. It is not a tradable security, and Joy Land does not buy works back.",
+    mw_title: "Point weights",
+    mw_lead: "Every action carries a different weight.",
+    mw_like: "Like",
+    mw_comment: "Comment",
+    mw_share: "Share",
+    mw_exhibition: "Attending an exhibition",
+    mw_purchase: "Purchase",
+    mw_gift: "Gift",
+    mw_gift_unit: "1 point per 10 EGP of its price",
+    mp_title: "How a painting's pool is split",
+    mp_lead: "When the painting sells, its pool is split among its top point-holders.",
+    mp_r1: "1st place",
+    mp_r2: "2nd place",
+    mp_r3: "3rd place",
+    mp_r4: "Ranks 4 to 10",
+    mp_each: "each",
+    mp_rest: "The remainder",
+    mp_rest_v: "carries over to the painting's next pool",
+    mp_example: "Example: a painting at 10,000 EGP gives a pool of 1,000: 300 for 1st, 150 for 2nd, 100 for 3rd, and 7 x 50 = 350 for ranks 4 to 10. That is 900, and the remaining 100 carries over to the next pool.",
+    mh_title: "The host",
+    mh_text: "A host who displays a painting gets a separate 5% of the sale price as a cash commission when it sells through them. That share is separate and is not taken from the audience pool.",
+    mg_title: "Gifts",
+    mg_lead: "A gift buys visibility and influence, not a share.",
+    mg_1: "A badge on your account.",
+    mg_2: "Your name on the painting's plaque.",
+    mg_3: "First option to buy the painting.",
+    mg_4: "An invitation to the exhibition.",
+    mg_note: "A gift does not buy a share of the painting's profit.",
+    mr_title: "Sale and resale",
+    mr_1: "A painting can be resold through the bourse years later. The bourse takes a commission on each sale, and Joy Land does not buy the painting from you.",
+    mr_2: "You can trade a painting in toward a more expensive one, at a valuation agreed at the time.",
+    mr_note: "There is no promised return, and no guarantee that the value will not fall.",
+    lb_title: "Top point-holders",
+    lb_lead: "The people with the most points on this painting.",
+    lb_points: "points",
+    lb_pool: "Pool when it sells",
+    lb_pool_note: "10% of the sale price, taken from Joy Land's share.",
+    lb_demo: "Demo list: names and points are for display only.",
+    gift_btn: "Give a gift",
+    gift_title: "Give a gift",
+    gift_lead: "Choose a gift value. Points are 1 per 10 EGP.",
+    gift_demo: "Demo version - nothing is charged.",
+    gift_picked: "You picked a {egp} gift - {pts} points. Nothing was charged.",
+    hb_title: "The Art Bourse",
+    hb_sub: "Support .. discover .. invest in art",
+    hb_pf_title: "My portfolio",
+    hb_pf_works: "10 paintings",
+    hb_pf_buy: "Purchase price",
+    hb_pf_est: "Estimated valuation",
+    hb_pf_est_note: "An estimate - not a listing and not a promise of a price.",
+    hb_pf_cta: "Collection details",
+    hb_perf_title: "The Joyland Egyptian art index",
+    hb_perf_range: "1 to 26 December 2026 - from completed sales",
+    hb_perf_label: "growth rate",
+    hb_more: "See more paintings",
+    demo_note: "Illustrative figures for display only - not a promise of return and no guarantee of any outcome.",
+    hs_title: "Selected works",
+    hs_sub: "Paintings that show beauty at its best",
+    hs_all: "View all",
+    ht1_title: "The artists' community",
+    ht1_text: "Join our art community and share your work with a wide audience of art lovers.",
+    ht1_cta: "Join now",
+    ht2_title: "Investing in art",
+    ht2_text: "Discover art investment opportunities, with reports and valuations that help you decide.",
+    ht2_cta: "See the opportunities",
+    ht3_title: "Art stories",
+    ht3_text: "Discover the inspiring stories behind every work.",
+    ht3_cta: "Read more",
+    ft_tag: "A place that brings art, artists and collectors together",
+    ft_links: "Links",
+    ft_faq: "FAQ",
+    ft_help: "Help for the community of art, artists and collectors",
+    ft_news_title: "Subscribe to our newsletter",
+    ft_news_ph: "Enter your email",
+    ft_news_note: "Demo version - no email is sent.",
+    buy_word: "Buy",
+    gift_support: "Support gift",
+    details_btn: "Work details",
+    price_invest: "Price when investing",
+    news_toast: "Demo version - no email was stored.",
     hero_title: "Art.. A More Beautiful Life",
     hero_text:
       "Discover exceptional artworks, meet the artists behind them, and own a piece that carries a story told only once.",
@@ -480,6 +640,7 @@ function route(keepScroll) {
   if (!keepScroll) window.scrollTo(0, 0);
 
   if (next.name === "home") {
+    renderHome();
     if (next.scrollTo) {
       const target = document.getElementById(next.scrollTo);
       if (target) {
@@ -589,6 +750,154 @@ async function renderGallery() {
 }
 
 /* ---------------- 9) Painting detail ---------------- */
+
+/* ---------------- home: bourse teaser + selected works ---------------- */
+function growthHTML(value) {
+  return '<span class="bcard-growth">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l6-6 4 4 5-6"/></svg>' +
+    "<bdi dir=\"ltr\">" + value + "</bdi></span>";
+}
+
+function bcardHTML(item, n) {
+  const isAr = state.lang === "ar";
+  const title = isAr ? item.title.ar : item.title.en;
+  const artist = isAr ? item.artist.name.ar : item.artist.name.en;
+  const growth = item.bourse && item.bourse.change ? item.bourse.change : "+0.0%";
+
+  return (
+    '<article class="bcard">' +
+      '<span class="bcard-badge num">' + n + "</span>" +
+      '<div class="bcard-media">' + (item.image ? '<img src="' + item.image + '" alt="" loading="lazy">' : "") + "</div>" +
+      '<h3 class="bcard-title">' + escapeHtml(title) + "</h3>" +
+      '<p class="bcard-artist">' + escapeHtml(artist) + "</p>" +
+      '<p class="bcard-price">' + priceHTML(item.price) + growthHTML(growth) + "</p>" +
+      '<div class="bcard-actions">' +
+        '<a class="b-act b-buy" href="#checkout/' + item.id + '">' + t("buy_word") + "</a>" +
+        '<button class="b-act b-gift" type="button" data-gift="' + item.id + '">' + t("gift_support") + "</button>" +
+        '<button class="b-act b-heart" type="button" data-like="' + item.id + '">' +
+          '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.4-7-9.4A4.2 4.2 0 0112 8.6 4.2 4.2 0 0119 11.6c0 5-7 9.4-7 9.4z"/></svg>' +
+          '<bdi class="num" dir="ltr">' + fmt(item.likes || 0) + "</bdi>" +
+        "</button>" +
+      "</div>" +
+    "</article>"
+  );
+}
+
+function selCardHTML(item) {
+  const isAr = state.lang === "ar";
+  const title = isAr ? item.title.ar : item.title.en;
+  const artist = isAr ? item.artist.name.ar : item.artist.name.en;
+
+  return (
+    '<article class="sel-card">' +
+      '<div class="sel-media">' +
+        (item.image ? '<img src="' + item.image + '" alt="" loading="lazy">' : "") +
+        '<button class="sel-heart" type="button" data-like="' + item.id + '" aria-label="' + escapeHtml(t("likes_word")) + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-6.5-4-6.5-8.4A3.9 3.9 0 0112 9.2a3.9 3.9 0 016.5 2.4C18.5 16 12 20 12 20z"/></svg>' +
+        "</button>" +
+      "</div>" +
+      '<div class="sel-body">' +
+        '<h3 class="sel-title">' + escapeHtml(title) + "</h3>" +
+        '<p class="sel-artist">' + escapeHtml(artist) + "</p>" +
+        '<p class="sel-price-label">' + t("price_invest") + "</p>" +
+        '<p class="sel-price">' + priceHTML(item.price) + "</p>" +
+        '<a class="sel-btn" href="#painting/' + item.id + '">' + t("details_btn") + "</a>" +
+      "</div>" +
+    "</article>"
+  );
+}
+
+function sparkline() {
+  const values = [38, 41, 36, 44, 47, 43, 52, 56, 51, 60, 64, 59, 68, 72];
+  const w = 260, h = 92, pad = 6;
+  const max = Math.max.apply(null, values), min = Math.min.apply(null, values);
+  const step = (w - pad * 2) / (values.length - 1);
+  const pts = values.map(function (v, i) {
+    const x = pad + i * step;
+    const y = h - pad - ((v - min) / (max - min)) * (h - pad * 2);
+    return x.toFixed(1) + "," + y.toFixed(1);
+  });
+  const area = "M" + pts.join(" L") + " L" + (w - pad) + "," + (h - pad) + " L" + pad + "," + (h - pad) + " Z";
+  return (
+    '<svg viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none">' +
+      '<defs><linearGradient id="perfFill" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="#22C55E" stop-opacity=".35"/>' +
+        '<stop offset="100%" stop-color="#22C55E" stop-opacity="0"/>' +
+      "</linearGradient></defs>" +
+      '<path d="' + area + '" fill="url(#perfFill)"/>' +
+      '<polyline points="' + pts.join(" ") + '" fill="none" stroke="#16A34A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
+    "</svg>"
+  );
+}
+
+let homeRendered = false;
+async function renderHome() {
+  const bourse = $("#homeBourse");
+  const selected = $("#homeSelected");
+  const perf = $("#homePerf");
+  if (!bourse || !selected) return;
+
+  const all = await JLApi.listPaintings({ category: "all" });
+  const ranked = await JLApi.getBourse();
+  bourse.innerHTML = ranked.slice(0, 3).map(function (item, i) { return bcardHTML(item, i + 1); }).join("");
+  selected.innerHTML = all.slice(0, 6).map(selCardHTML).join("");
+  if (perf) perf.innerHTML = sparkline();
+  homeRendered = true;
+}
+
+function leaderboardHTML(item) {
+  const pool = Math.round(item.price * 0.1);
+  const rows = (item.leaders || []).map(function (row) {
+    return (
+      '<li class="lb-row">' +
+        '<span class="lb-rank num">' + row.rank + "</span>" +
+        '<span class="lb-name">' + escapeHtml(row.name) + "</span>" +
+        '<span class="lb-pts"><bdi class="num">' + fmt(row.points) + "</bdi> " + t("lb_points") + "</span>" +
+      "</li>"
+    );
+  }).join("");
+
+  return (
+    '<section class="lb">' +
+      '<div class="lb-head">' +
+        '<h2 class="lb-title">' + t("lb_title") + "</h2>" +
+        '<p class="lb-lead">' + t("lb_lead") + "</p>" +
+      "</div>" +
+      '<p class="lb-pool"><span>' + t("lb_pool") + "</span><b>" + priceHTML(pool) + "</b>" +
+        '<span class="lb-pool-note">' + t("lb_pool_note") + "</span></p>" +
+      '<ol class="lb-list">' + rows + "</ol>" +
+      '<p class="lb-demo">' + t("lb_demo") + "</p>" +
+    "</section>"
+  );
+}
+
+/* gift picker: demo only - it never charges and never stores anything */
+async function openGiftSheet() {
+  const sheet = $("#giftSheet");
+  const tiers = $("#giftTiers");
+  const picked = $("#giftPicked");
+  if (!sheet || !tiers) return;
+  const list = await JLApi.listGiftTiers();
+  tiers.innerHTML = list.map(function (g) {
+    return (
+      '<button class="gift-tier" type="button" data-egp="' + g.egp + '" data-points="' + g.points + '">' +
+        '<span class="gift-egp">' + priceHTML(g.egp) + "</span>" +
+        '<span class="gift-pts"><bdi class="num">' + g.points + "</bdi> " + t("lb_points") + "</span>" +
+      "</button>"
+    );
+  }).join("");
+  if (picked) { picked.hidden = true; picked.textContent = ""; }
+  sheet.hidden = false;
+  document.body.classList.add("sheet-open");
+}
+
+function closeGiftSheet() {
+  const sheet = $("#giftSheet");
+  if (!sheet) return;
+  sheet.hidden = true;
+  document.body.classList.remove("sheet-open");
+}
+
 async function renderPainting(id) {
   const host = $("#paintingBody");
   if (!host) return;
@@ -617,15 +926,17 @@ async function renderPainting(id) {
         '<p class="detail-desc">' + escapeHtml(isAr ? item.desc.ar : item.desc.en) + "</p>" +
         '<p class="detail-price">' + priceHTML(item.price) + "</p>" +
         (item.credit
-          ? '<p class="detail-credit">' + t("credit_prefix") + escapeHtml(item.credit.title) +
+          ? '<p class="detail-credit" dir="ltr">' + t("credit_prefix") + escapeHtml(item.credit.title) +
             (item.credit.artist ? " - " + escapeHtml(item.credit.artist) : "") + t("credit_suffix") + "</p>"
           : "") +
         '<div class="detail-actions">' +
           '<a class="btn btn-gold" href="#checkout/' + item.id + '">' + t("buy_btn") + "</a>" +
+          '<button class="btn btn-ghost" type="button" id="giftBtn" data-id="' + item.id + '">' + t("gift_btn") + "</button>" +
           '<a class="btn btn-ghost" href="#artist/' + item.artist.id + '">' + t("view_artist") + "</a>" +
         "</div>" +
       "</div>" +
-    "</div>";
+    "</div>" +
+    leaderboardHTML(item);
 }
 
 /* ---------------- 10) Artists ---------------- */
@@ -1048,13 +1359,84 @@ async function boot() {
     });
   }
 
+  document.addEventListener("click", function (event) {
+    const hit = function (sel) { return event.target.closest && event.target.closest(sel); };
+    if (hit("#giftBtn")) {
+      event.preventDefault();
+      openGiftSheet();
+      return;
+    }
+    const like = hit("[data-like]");
+    if (like) {
+      event.preventDefault();
+      JLApi.like(like.getAttribute("data-like")).then(function (res) {
+        const cell = like.querySelector("bdi");
+        if (cell) cell.textContent = fmt(res.likes);
+      }).catch(function () {});
+      return;
+    }
+    const giftCard = hit("[data-gift]");
+    if (giftCard) {
+      event.preventDefault();
+      openGiftSheet();
+      return;
+    }
+    if (hit("#giftClose")) {
+      closeGiftSheet();
+      return;
+    }
+    const tier = hit(".gift-tier");
+    if (tier) {
+      const picked = $("#giftPicked");
+      const egp = tier.getAttribute("data-egp");
+      const pts = tier.getAttribute("data-points");
+      Array.prototype.forEach.call(document.querySelectorAll(".gift-tier"), function (b) {
+        b.classList.toggle("is-picked", b === tier);
+        b.setAttribute("aria-pressed", b === tier ? "true" : "false");
+      });
+      if (picked) {
+        picked.hidden = false;
+        picked.innerHTML = t("gift_picked")
+          .replace("{egp}", priceHTML(Number(egp)))
+          .replace("{pts}", '<bdi class="num">' + pts + "</bdi>");
+      }
+      return;
+    }
+    if (event.target.id === "giftSheet") closeGiftSheet();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeGiftSheet();
+  });
+
+  const newsForm = $("#newsForm");
+  if (newsForm) {
+    newsForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      showToast(t("news_toast"));
+    });
+  }
+
   window.addEventListener("hashchange", function () {
+    closeGiftSheet();
     route();
   });
+
+  sizeHero();
+  window.addEventListener("resize", sizeHero);
+  window.addEventListener("orientationchange", sizeHero);
 
   route();
 
   registerServiceWorker();
+}
+
+function sizeHero() {
+  const band = document.querySelector(".hero-band");
+  if (!band) return;
+  /* the band is the client's 1200px-wide artwork, scaled to the viewport;
+     the buttons over it are placed with this ratio */
+  document.documentElement.style.setProperty("--hs", String(band.clientWidth / 1200));
 }
 
 function registerServiceWorker() {

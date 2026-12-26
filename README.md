@@ -30,10 +30,10 @@ from disk also works; only the service worker stays off.
 
 | File | Owns | Rough size |
 | --- | --- | --- |
-| `index.html` | All markup for all eight views, in one document. No logic beyond `data-i18n` keys. | 406 lines |
-| `style.css` | All styling: design tokens, layout, RTL/LTR, responsive breakpoints. Mobile first. | 1756 lines |
-| `script.js` | Translation dictionary (`DICT`), hash router, view renderers, event wiring. Contains no storage access. | 1075 lines |
-| `api.js` | **The mock API layer.** The only file that reads or writes data. Swap this file's internals for HTTP calls. | 557 lines |
+| `index.html` | All markup for all eight views, in one document. No logic beyond `data-i18n` keys. | 475 lines |
+| `style.css` | All styling: design tokens, layout, RTL/LTR, responsive breakpoints. Mobile first. | 1939 lines |
+| `script.js` | Translation dictionary (`DICT`), hash router, view renderers, event wiring. Contains no storage access. | 1252 lines |
+| `api.js` | **The mock API layer.** The only file that reads or writes data. Swap this file's internals for HTTP calls. | 589 lines |
 | `manifest.json` | PWA manifest: name, direction, language, display mode, theme colours, icons. | 27 lines |
 | `sw.js` | Service worker: precaches the shell, serves cache-first, falls back to `index.html`. | 44 lines |
 | `icons/icon-192.png`, `icons/icon-512.png` | App icons generated from the CSS wheel logo. | — |
@@ -151,6 +151,14 @@ Field names below are the exact keys in the code. `{ar, en}` means a localised p
 }
 ```
 
+### Painting.leaders (demo audience data)
+
+`decorate()` adds a `leaders` array to every painting: ten `{ rank, name, points }` rows, derived from the painting's demo likes so the order is stable. The names are demo handles, not accounts; nothing is earned per user or stored per user. The painting page prints the list as `المتصدرون` / "Top point-holders" and shows the painting's pool (`10%` of its price) above it.
+
+### Gift tiers
+
+`listGiftTiers()` returns `[{ egp, points }]` for the gift picker: 250 / 500 / 1,000 / 2,500 EGP, at 1 point per 10 EGP of the gift price. The picker is display-only: choosing a tier shows what it would be worth and charges nothing.
+
 ### Category
 
 ```js
@@ -171,6 +179,7 @@ All methods return a Promise. All reject with an `Error` whose message is a stab
 | `listCategories()` | — | `Category[]` |
 | `listPaintings(filters)` | `{ category?: string, q?: string }` — `category` `"all"` or a category id; `q` matches title, artist, category and description in both languages | `Painting[]` |
 | `getPainting(id)` | `id: string` | `Painting` |
+| `listGiftTiers()` | — | `{ egp, points }[]`, the gift picker's four tiers |
 | `listArtists()` | — | `Artist[]` with `works` as a **count** |
 | `getArtist(id)` | `id: string` | `Artist` with `works` as a **Painting[]** |
 | `getBourse()` | — | `Painting[]` with `points`, `likes`, `rank`, sorted by points desc |
@@ -357,6 +366,8 @@ content changes.
 | Bilingual AR/EN with RTL/LTR | Built | — |
 | PWA install, offline shell | Built | — |
 | Images | Ten CC0 Met files in `img/`, wired into the artwork records and the home page | replace with the real catalogue photography, keep the `credit` object per work |
+| Painting leaderboard and pool line | Built (demo data from `api.js`) | real points per member, a server-side pool that closes at sale |
+| Gift picker on the painting page | Built (display only, nothing charged) | price the gift, take payment, then credit points and the plaque |
 | Accounts, login, saved works | Not built (not in scope) | add auth, then a `me` endpoint |
 | Payment gateway | Placeholder | connect Paymob / Fawry / Stripe, return `checkoutUrl` |
 | Terms and privacy pages | Links only | real pages, linked from the footer |
@@ -415,14 +426,18 @@ The same facts live in `img/manifest.json`, and each artwork record in `api.js` 
 
 ## 15. The money model as the page states it
 
-The `#money` section states the model in five points, in both languages, with the exact wording in `DICT` (`money_1_*` … `money_5_*`):
+All of this is copy on the home page (`#money`), in both languages, with the wording held in `DICT`. **None of it is enforced in code.** There is no wallet, no ledger, no points ledger per member, no gift payment, no host payout and no resale flow. The bourse keeps likes and points per device in `localStorage` (`joyland.bourse.v1`); the leaderboard on each painting page is demo data from `api.js`; the gift picker charges nothing. Do not put this model in front of a real buyer until the ledger exists.
 
-1. **Points and likes are free.** Earned by engaging with the work, never sold.
-2. **Every painting has a reward pool.** Split among its top point-holders when the painting sells.
-3. **On a sale:** 65% artist, 25% Joy Land, 10% audience reward.
-4. **The audience share is wallet credit.** Spendable on art or as a discount, not cash.
-5. **Bourse prices are asking prices.** They rise with demand; it is not a tradable security and Joy Land does not buy works back.
+**The split on a sale.** 65% artist, 25% Joy Land, 10% audience reward. The 10% is taken out of Joy Land's share, not the artist's.
 
-The split note under the bar (`money_split_note`) adds the part that is easy to get wrong: **the 10% comes out of Joy Land's share, not the artist's.**
+**Point weights.** Like 1, comment 3, share 5, attending an exhibition 20, purchase 200. A gift gives 1 point per 10 EGP of its price.
 
-None of this is enforced in code yet. There is no wallet, no ledger and no payout: the bourse keeps likes and points per device in `localStorage` (`joyland.bourse.v1`) and the section is explanatory copy. When the model goes live it needs a server-side ledger, one like per verified member, a per-painting pool that closes at sale, and a wallet balance the checkout can spend. Do not ship the copy without the ledger.
+**The pool and its split.** Every painting has a reward pool, and every painting has a leaderboard of its top point-holders. When the painting sells, its pool is split: 1st takes 30%, 2nd 15%, 3rd 10%, ranks 4 to 10 take 5% each, and the remainder carries over to that painting's next pool. The page works the example through: a 10,000 EGP sale gives a pool of 1,000; 300 + 150 + 100 + (7 x 50 = 350) = 900, so 100 carries over.
+
+**The host.** A host who displays a painting gets a separate 5% of the sale price as a cash commission when it sells through them. That is not paid from the audience pool.
+
+**Gifts.** A gift buys visibility and influence only: a badge, the gifter's name on the painting's plaque, first option to buy, and an invitation to the exhibition. A gift does not buy a share of the painting's profit, and the page says so in those words.
+
+**The buyer's side.** Resale through the bourse years later is allowed, and the bourse takes a commission on each sale; Joy Land is not the buyer. A trade-in toward a more expensive painting is available at a valuation agreed at the time. The copy carries no promised return and no guarantee that the value will not fall, and neither should anything added later.
+
+**What a backend needs before this is real:** a points ledger with one entry per action (weighted as above), one like per verified member, a per-painting pool that closes at sale and carries its remainder forward, a wallet balance the checkout can spend, gift payments that credit points and the plaque, a host record per displayed work with its commission, and a resale flow with its commission and trade-in valuation. Until then the section explains the model; it does not run it.
