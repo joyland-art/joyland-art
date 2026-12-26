@@ -434,7 +434,7 @@ All of this is copy, in both languages, with the wording held in `DICT`. **None 
 
 **The legal line the copy is written to.** Joy Land Art sells a whole painting, never a share of one, and never promises a return. Everything below is phrased to stay inside that. Keep it that way: no share language, no buy-back at a higher price, no «the value does not fall», and every growth or return figure marked as an example.
 
-**The split on a sale.** 65% to the artist and 25% to Joy Land. The remaining 10% comes out of Joy Land's share and funds the audience reward pool, so it is a marketing reward from the company, not a share of the painting and not a charge on the artist or the buyer.
+**The split on a sale.** 55% to the artist and 35% to Joy Land. The company's share pays for advertising, exhibition rent and running auctions. The remaining 10% comes out of the company's share and funds the audience reward pool, so it is a marketing reward from the company, not a share of the painting and not a charge on the artist or the buyer.
 
 **Point weights.** Like 1, comment 3, share 5, attending an exhibition 20, purchase 200. A gift gives 1 point per 10 EGP of its price. Points are earned by hosting, viewing, sharing and promoting, and redeemed for discounts, free hosting or invitations. They are never sold, never paid as cash, and never convert into a share of any painting.
 

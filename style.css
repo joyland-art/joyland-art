@@ -1540,8 +1540,8 @@ body.bourse-mode .site-footer { display: none; }
   min-width: 0;
 }
 .split bdi { font-size: 17px; font-weight: 800; }
-.split-artist { flex: 65 1 0; background: linear-gradient(160deg, #D9B44A 0%, #A9821F 100%); color: #2A2205; }
-.split-joyland { flex: 25 1 0; background: linear-gradient(160deg, #1D6B3C 0%, #0F3D22 100%); }
+.split-artist { flex: 55 1 0; background: linear-gradient(160deg, #D9B44A 0%, #A9821F 100%); color: #2A2205; }
+.split-joyland { flex: 35 1 0; background: linear-gradient(160deg, #1D6B3C 0%, #0F3D22 100%); }
 .split-audience { flex: 10 1 0; background: linear-gradient(160deg, #E4712B 0%, #C85C1B 100%); }
 .split-audience span { display: none; }
 
