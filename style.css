@@ -10,6 +10,7 @@
   --white: #FFFFFF;
   --gold: #C9A227;
   --gold-deep: #A9821F;
+  --gold-ink: #8A6A1F;
   --gold-soft: #F6E7C0;
   --gold-pale: #FBF1D8;
   --navy: #14284B;
@@ -1940,7 +1941,7 @@ body.sheet-open { overflow: hidden; }
   gap: 3px;
   font-size: 12px;
   font-weight: 800;
-  color: var(--gold-deep);
+  color: var(--gold-ink);
 }
 .bcard-growth svg { width: 12px; height: 12px; }
 .bcard-actions {
@@ -2026,7 +2027,7 @@ body.sheet-open { overflow: hidden; }
   margin-top: 6px;
   text-align: center;
   font-size: 13px;
-  color: var(--gold-deep);
+  color: var(--gold-ink);
   font-weight: 800;
 }
 .perf-figure span { color: #6B5F4E; font-weight: 600; font-size: 12px; }
