@@ -836,8 +836,8 @@ function sparkline() {
   return (
     '<svg viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none">' +
       '<defs><linearGradient id="perfFill" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0%" stop-color="#22C55E" stop-opacity=".35"/>' +
-        '<stop offset="100%" stop-color="#22C55E" stop-opacity="0"/>' +
+        '<stop offset="0%" stop-color="#C9A227" stop-opacity=".32"/>' +
+        '<stop offset="100%" stop-color="#C9A227" stop-opacity="0"/>' +
       "</linearGradient></defs>" +
       '<path d="' + area + '" fill="url(#perfFill)"/>' +
       '<polyline points="' + pts.join(" ") + '" fill="none" stroke="#16A34A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
